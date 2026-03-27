@@ -1,0 +1,22 @@
+2026-03-26 14:22:34,708 15456 WARNING ? odoo.tools.config: option addons_path, no such directory 'd:\\workspace\\odoo\\"d:\\workspace\\odoo\\addons"', skipped 
+2026-03-26 14:22:34,708 15456 WARNING ? odoo.tools.config: option addons_path, no such directory 'd:\\workspace\\odoo\\"d:\\workspace\\odoo\\odoo\\addons"', skipped 
+2026-03-26 14:22:34,708 15456 WARNING ? odoo.tools.config: option addons_path, no such directory 'd:\\workspace\\odoo\\"d:\\workspace\\odoo\\addons"', skipped 
+2026-03-26 14:22:34,708 15456 WARNING ? odoo.tools.config: option addons_path, no such directory 'd:\\workspace\\odoo\\"d:\\workspace\\odoo\\odoo\\addons"', skipped 
+2026-03-26 14:22:34,710 15456 WARNING ? odoo.tools.config: missing --http-interface/http_interface, using 0.0.0.0 by default, will change to 127.0.0.1 in 20.0 
+2026-03-26 14:22:34,710 15456 INFO ? odoo: Odoo version 19.0 
+2026-03-26 14:22:34,710 15456 INFO ? odoo: Using configuration file at d:\workspace\odoo\odoo.conf 
+2026-03-26 14:22:34,710 15456 INFO ? odoo: addons paths: _NamespacePath(['D:\\workspace\\odoo\\odoo\\addons', 'd:\\workspace\\odoo\\.odoo_runtime\\addons\\19.0', 'd:\\workspace\\odoo\\addons']) 
+2026-03-26 14:22:34,710 15456 INFO ? odoo: database: odoo@localhost:5432 
+2026-03-26 14:22:35,003 15456 WARNING ? odoo.service.server: 'watchdog' module not installed. Code autoreload feature is disabled 
+2026-03-26 14:22:35,020 15456 INFO ? odoo.service.server: HTTP service (werkzeug) running on user:8069 
+2026-03-26 14:22:35,053 15456 INFO odoo odoo.modules.loading: loading 1 modules... 
+2026-03-26 14:22:35,053 15456 INFO odoo odoo.modules.loading: 1 modules loaded in 0.00s, 0 queries (+0 extra) 
+2026-03-26 14:22:35,070 15456 INFO odoo odoo.modules.loading: loading 119 modules... 
+2026-03-26 14:22:35,070 15456 WARNING odoo odoo.addons.attachment_indexation.models.ir_attachment: Attachment indexation of PDF documents is unavailable because the 'pdfminer.six' Python library cannot be found on the system. You may install it from https://pypi.org/project/pdfminer.six/ (e.g. `pip3 install pdfminer.six`) 
+2026-03-26 14:22:35,604 15456 INFO odoo odoo.modules.loading: 119 modules loaded in 0.53s, 0 queries (+0 extra) 
+2026-03-26 14:22:35,704 15456 INFO odoo odoo.modules.loading: Modules loaded. 
+2026-03-26 14:22:35,738 15456 INFO odoo odoo.registry: Registry loaded in 0.718s 
+2026-03-26 14:22:44,615 15456 INFO odoo odoo.addons.base.models.ir_http: Generating routing map for key 1 
+2026-03-26 14:22:44,628 15456 INFO odoo werkzeug: 127.0.0.1 - - [26/Mar/2026 14:22:44] "GET /websocket?version=19.0-2 HTTP/1.0" 400 - 4 0.001 0.016
+2026-03-26 14:22:44,678 15456 INFO ? werkzeug: 127.0.0.1 - - [26/Mar/2026 14:22:44] "GET /hr_attendance/static/my_kiosk.html HTTP/1.1" 200 - 0 0.000 0.000
+2026-03-26 14:22:48,282 15456 INFO odoo werkzeug: 127.0.0.1 - - [26/Mar/2026 14:22:48] "GET /websocket?version=19.0-2 HTTP/1.0" 400 - 1 0.001 0.001

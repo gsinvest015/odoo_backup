@@ -1,0 +1,396 @@
+2026-03-26 19:52:55.552 CST [23100] LOG:  starting PostgreSQL 17.9 on x86_64-windows, compiled by msvc-19.44.35223, 64-bit
+2026-03-26 19:52:55.555 CST [23100] LOG:  listening on IPv6 address "::1", port 5432
+2026-03-26 19:52:55.555 CST [23100] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-03-26 19:52:55.591 CST [22884] LOG:  database system was interrupted; last known up at 2026-03-26 16:08:16 CST
+2026-03-26 19:53:00.113 CST [6884] FATAL:  the database system is starting up
+2026-03-26 19:53:01.448 CST [22884] LOG:  could not open file "./startup.log": sharing violation
+2026-03-26 19:53:01.448 CST [22884] DETAIL:  Continuing to retry for 30 seconds.
+2026-03-26 19:53:01.448 CST [22884] HINT:  You might have antivirus, backup, or similar software interfering with the database system.
+2026-03-26 19:53:29.197 CST [22884] LOG:  syncing data directory (fsync), elapsed time: 33.60 s, current path: .
+2026-03-26 19:53:29.199 CST [22884] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-03-26 19:53:29.203 CST [22884] LOG:  redo starts at 0/EFCDCB0
+2026-03-26 19:53:29.203 CST [22884] LOG:  invalid record length at 0/EFCDDB8: expected at least 24, got 0
+2026-03-26 19:53:29.203 CST [22884] LOG:  redo done at 0/EFCDD80 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-03-26 19:53:29.208 CST [19624] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-03-26 19:53:29.216 CST [19624] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.002 s, total=0.011 s; sync files=3, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/EFCDDB8, redo lsn=0/EFCDDB8
+2026-03-26 19:53:29.232 CST [23100] LOG:  database system is ready to accept connections
+2026-03-26 19:56:04.739 CST [19012] FATAL:  database "erp" does not exist
+2026-03-26 19:58:29.224 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 19:58:35.998 CST [19624] LOG:  checkpoint complete: wrote 63 buffers (0.4%); 0 WAL file(s) added, 0 removed, 1 recycled; write=6.753 s, sync=0.011 s, total=6.774 s; sync files=45, longest=0.001 s, average=0.001 s; distance=256 kB, estimate=256 kB; lsn=0/F022890, redo lsn=0/F00E110
+2026-03-26 20:03:27.382 CST [26896] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:03:27.382 CST [23568] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:03:27.382 CST [20188] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:03:27.382 CST [4432] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:03:27.382 CST [28028] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:03:27.382 CST [26612] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:03:27.382 CST [5348] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:03:27.382 CST [25888] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:03:27.382 CST [28736] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:03:30.001 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 20:03:57.208 CST [19624] LOG:  checkpoint complete: wrote 244 buffers (1.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=27.191 s, sync=0.009 s, total=27.208 s; sync files=32, longest=0.002 s, average=0.001 s; distance=1953 kB, estimate=1953 kB; lsn=0/F1F6608, redo lsn=0/F1F6578
+2026-03-26 20:08:30.205 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 20:08:33.144 CST [19624] LOG:  checkpoint complete: wrote 27 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.928 s, sync=0.008 s, total=2.939 s; sync files=27, longest=0.001 s, average=0.001 s; distance=83 kB, estimate=1766 kB; lsn=0/F20B588, redo lsn=0/F20B530
+2026-03-26 20:13:23.243 CST [23488] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:13:23.243 CST [10608] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:13:23.243 CST [23360] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:13:23.243 CST [21728] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:13:23.243 CST [15872] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:13:23.243 CST [21688] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:13:23.243 CST [27488] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:13:23.243 CST [23940] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:13:23.243 CST [29368] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:13:23.248 CST [18828] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:13:23.248 CST [26088] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:13:23.248 CST [2152] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:38:30.277 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 20:38:31.862 CST [19624] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.571 s, sync=0.006 s, total=1.586 s; sync files=15, longest=0.001 s, average=0.001 s; distance=54 kB, estimate=1595 kB; lsn=0/F225FD0, redo lsn=0/F218F40
+2026-03-26 20:41:19.157 CST [20560] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:41:19.157 CST [26012] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:41:19.157 CST [20764] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:41:19.157 CST [28320] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:41:19.157 CST [25424] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:43:30.870 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 20:43:32.568 CST [19624] LOG:  checkpoint complete: wrote 16 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.687 s, sync=0.007 s, total=1.699 s; sync files=15, longest=0.001 s, average=0.001 s; distance=61 kB, estimate=1441 kB; lsn=0/F228470, redo lsn=0/F2283E0
+2026-03-26 20:48:30.571 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 20:48:36.175 CST [19624] LOG:  checkpoint complete: wrote 53 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=5.590 s, sync=0.011 s, total=5.605 s; sync files=43, longest=0.001 s, average=0.001 s; distance=178 kB, estimate=1315 kB; lsn=0/F254E68, redo lsn=0/F254E10
+2026-03-26 20:55:02.413 CST [25924] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:55:02.413 CST [29516] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:55:02.413 CST [4120] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:55:02.413 CST [20472] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:55:02.413 CST [23240] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:55:02.413 CST [27084] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:55:02.413 CST [13248] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:55:02.413 CST [22344] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:55:02.413 CST [21940] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:58:30.172 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 20:58:31.754 CST [19624] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.569 s, sync=0.006 s, total=1.582 s; sync files=15, longest=0.001 s, average=0.001 s; distance=38 kB, estimate=1187 kB; lsn=0/F25E920, redo lsn=0/F25E8C8
+2026-03-26 20:58:49.058 CST [29080] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:58:49.058 CST [15872] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:58:49.058 CST [22164] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:58:49.058 CST [11592] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:58:49.059 CST [4756] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:58:49.059 CST [27200] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:58:49.059 CST [8080] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:58:49.059 CST [15480] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 20:58:49.059 CST [20412] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:03:30.755 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 21:03:34.540 CST [19624] LOG:  checkpoint complete: wrote 38 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.771 s, sync=0.010 s, total=3.785 s; sync files=37, longest=0.001 s, average=0.001 s; distance=133 kB, estimate=1082 kB; lsn=0/F280090, redo lsn=0/F27FFE8
+2026-03-26 21:08:30.533 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 21:08:33.365 CST [19624] LOG:  checkpoint complete: wrote 28 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.819 s, sync=0.009 s, total=2.833 s; sync files=26, longest=0.001 s, average=0.001 s; distance=67 kB, estimate=980 kB; lsn=0/F290F68, redo lsn=0/F290F10
+2026-03-26 21:10:39.570 CST [21292] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:10:39.571 CST [5324] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:10:39.571 CST [25968] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:10:39.571 CST [17872] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:10:39.571 CST [24836] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:10:39.571 CST [28232] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:10:39.571 CST [28752] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:10:39.571 CST [23556] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:10:39.571 CST [21452] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:23:30.377 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 21:23:32.269 CST [19624] LOG:  checkpoint complete: wrote 19 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.881 s, sync=0.007 s, total=1.892 s; sync files=19, longest=0.001 s, average=0.001 s; distance=45 kB, estimate=887 kB; lsn=0/F29C600, redo lsn=0/F29C5A8
+2026-03-26 21:27:10.147 CST [24440] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:27:10.147 CST [27216] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:27:10.147 CST [24996] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:27:10.147 CST [27944] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:27:10.148 CST [9776] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:27:10.148 CST [7648] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:27:10.148 CST [11688] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:27:10.148 CST [24032] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:27:10.148 CST [7696] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:28:30.278 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 21:28:31.251 CST [19624] LOG:  checkpoint complete: wrote 10 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.964 s, sync=0.005 s, total=0.974 s; sync files=10, longest=0.001 s, average=0.001 s; distance=35 kB, estimate=802 kB; lsn=0/F2A52F0, redo lsn=0/F2A5298
+2026-03-26 21:33:30.262 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 21:33:35.612 CST [19624] LOG:  checkpoint complete: wrote 52 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=5.333 s, sync=0.012 s, total=5.350 s; sync files=48, longest=0.001 s, average=0.001 s; distance=154 kB, estimate=737 kB; lsn=0/F2CBBA0, redo lsn=0/F2CBB10
+2026-03-26 21:38:30.604 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 21:38:44.927 CST [19624] LOG:  checkpoint complete: wrote 128 buffers (0.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=14.294 s, sync=0.025 s, total=14.324 s; sync files=115, longest=0.001 s, average=0.001 s; distance=377 kB, estimate=701 kB; lsn=0/F32A0A0, redo lsn=0/F329FF8
+2026-03-26 21:43:30.923 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 21:43:40.719 CST [19624] LOG:  checkpoint complete: wrote 88 buffers (0.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=9.771 s, sync=0.021 s, total=9.797 s; sync files=80, longest=0.002 s, average=0.001 s; distance=245 kB, estimate=655 kB; lsn=0/F37A258, redo lsn=0/F3677C8
+2026-03-26 21:48:30.724 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 21:48:41.763 CST [19624] LOG:  checkpoint complete: wrote 103 buffers (0.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=11.010 s, sync=0.025 s, total=11.039 s; sync files=96, longest=0.001 s, average=0.001 s; distance=296 kB, estimate=619 kB; lsn=0/F3B1C48, redo lsn=0/F3B1BB8
+2026-03-26 21:49:10.315 CST [17124] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:49:10.315 CST [22284] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:49:10.316 CST [5404] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:49:10.316 CST [22576] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:49:10.316 CST [5456] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:49:10.316 CST [23288] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:49:10.316 CST [8080] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:49:10.316 CST [4516] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:49:10.316 CST [22368] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:49:10.316 CST [26436] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:54:48.971 CST [19752] FATAL:  role "CodexSandboxOffline" does not exist
+2026-03-26 21:57:14.620 CST [11096] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:57:14.620 CST [10800] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:57:14.620 CST [7760] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 21:57:14.620 CST [10800] LOG:  unexpected EOF on client connection with an open transaction
+2026-03-26 21:58:30.760 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 21:59:19.902 CST [17824] ERROR:  relation "ir_ui_menu_res_groups_rel" does not exist at character 120
+2026-03-26 21:59:19.902 CST [17824] STATEMENT:  SELECT imd.name, COUNT(rel.gid) AS group_count FROM ir_model_data imd JOIN ir_ui_menu m ON m.id = imd.res_id LEFT JOIN ir_ui_menu_res_groups_rel rel ON rel.menu_id = m.id WHERE imd.module = 'hr_attendance' AND imd.name IN ('menu_hr_attendance_root','menu_action_open_form','menu_hr_attendance_reporting','menu_hr_attendance_overview','menu_hr_attendance_employee','menu_hr_attendance_view_attendances_management','menu_hr_payroll_summary','menu_hr_attendance_configuration') GROUP BY imd.name ORDER BY imd.name;
+2026-03-26 21:59:37.187 CST [19624] LOG:  checkpoint complete: wrote 614 buffers (3.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=66.388 s, sync=0.034 s, total=66.427 s; sync files=140, longest=0.001 s, average=0.001 s; distance=5193 kB, estimate=5193 kB; lsn=0/F8D2020, redo lsn=0/F8C42D0
+2026-03-26 22:01:55.284 CST [17824] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:01:55.284 CST [7044] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:01:55.284 CST [8080] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:01:55.284 CST [7044] LOG:  unexpected EOF on client connection with an open transaction
+2026-03-26 22:01:55.284 CST [20776] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:01:55.284 CST [8092] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:01:55.285 CST [8092] LOG:  unexpected EOF on client connection with an open transaction
+2026-03-26 22:01:55.285 CST [9760] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:01:55.285 CST [21288] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:01:55.285 CST [7552] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:03:30.202 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 22:03:37.945 CST [19624] LOG:  checkpoint complete: wrote 72 buffers (0.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=7.729 s, sync=0.010 s, total=7.743 s; sync files=36, longest=0.001 s, average=0.001 s; distance=304 kB, estimate=4704 kB; lsn=0/F910430, redo lsn=0/F9103D8
+2026-03-26 22:07:34.514 CST [23080] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:07:34.514 CST [23080] LOG:  unexpected EOF on client connection with an open transaction
+2026-03-26 22:07:34.514 CST [24168] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:07:34.515 CST [3008] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:07:34.515 CST [3008] LOG:  unexpected EOF on client connection with an open transaction
+2026-03-26 22:07:34.515 CST [23488] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:07:34.515 CST [6868] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:07:34.515 CST [12120] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:07:34.515 CST [12120] LOG:  unexpected EOF on client connection with an open transaction
+2026-03-26 22:07:34.515 CST [20740] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:07:34.515 CST [28440] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:07:34.515 CST [28440] LOG:  unexpected EOF on client connection with an open transaction
+2026-03-26 22:07:34.516 CST [23104] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:07:34.516 CST [15580] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:07:34.516 CST [23104] LOG:  unexpected EOF on client connection with an open transaction
+2026-03-26 22:07:34.516 CST [15580] LOG:  unexpected EOF on client connection with an open transaction
+2026-03-26 22:07:34.516 CST [676] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:07:34.516 CST [676] LOG:  unexpected EOF on client connection with an open transaction
+2026-03-26 22:08:30.951 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 22:08:31.974 CST [19624] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.013 s, sync=0.005 s, total=1.023 s; sync files=9, longest=0.002 s, average=0.001 s; distance=43 kB, estimate=4238 kB; lsn=0/F91B150, redo lsn=0/F91B0F8
+2026-03-26 22:10:43.784 CST [7536] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:10:43.784 CST [25316] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:10:43.784 CST [25892] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:10:43.784 CST [9832] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:18:30.982 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 22:18:36.779 CST [19624] LOG:  checkpoint complete: wrote 55 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=5.783 s, sync=0.011 s, total=5.797 s; sync files=51, longest=0.001 s, average=0.001 s; distance=131 kB, estimate=3827 kB; lsn=0/F947088, redo lsn=0/F93BEF0
+2026-03-26 22:20:50.513 CST [20996] ERROR:  column g.full_name does not exist at character 78
+2026-03-26 22:20:50.513 CST [20996] HINT:  Perhaps you meant to reference the column "m.fold_name".
+2026-03-26 22:20:50.513 CST [20996] STATEMENT:  SELECT m.model, f.name, f.id, COUNT(rel.group_id) AS group_count, STRING_AGG(g.full_name, ', ' ORDER BY g.full_name) AS groups FROM ir_model_fields f JOIN ir_model m ON m.id = f.model_id LEFT JOIN ir_model_fields_group_rel rel ON rel.field_id = f.id LEFT JOIN res_groups g ON g.id = rel.group_id WHERE m.model = 'hr.employee.public' AND f.name = 'attendance_state' GROUP BY m.model, f.name, f.id;
+2026-03-26 22:20:50.515 CST [28436] ERROR:  column g.full_name does not exist at character 61
+2026-03-26 22:20:50.515 CST [28436] STATEMENT:  SELECT id, login FROM res_users WHERE id = 6; SELECT r.uid, g.full_name FROM res_groups_users_rel r JOIN res_groups g ON g.id = r.gid WHERE r.uid = 6 ORDER BY g.full_name;
+2026-03-26 22:21:09.238 CST [15584] ERROR:  function string_agg(jsonb, unknown) does not exist at character 67
+2026-03-26 22:21:09.238 CST [15584] HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+2026-03-26 22:21:09.238 CST [15584] STATEMENT:  SELECT m.model, f.name, f.id, COUNT(rel.group_id) AS group_count, STRING_AGG(g.name, ', ' ORDER BY g.name) AS groups FROM ir_model_fields f JOIN ir_model m ON m.id = f.model_id LEFT JOIN ir_model_fields_group_rel rel ON rel.field_id = f.id LEFT JOIN res_groups g ON g.id = rel.group_id WHERE m.model = 'hr.employee.public' AND f.name = 'attendance_state' GROUP BY m.model, f.name, f.id;
+2026-03-26 22:21:09.245 CST [22760] ERROR:  function string_agg(jsonb, unknown) does not exist at character 67
+2026-03-26 22:21:09.245 CST [22760] HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+2026-03-26 22:21:09.245 CST [22760] STATEMENT:  SELECT m.model, f.name, f.id, COUNT(rel.group_id) AS group_count, STRING_AGG(g.name, ', ' ORDER BY g.name) AS groups FROM ir_model_fields f JOIN ir_model m ON m.id = f.model_id LEFT JOIN ir_model_fields_group_rel rel ON rel.field_id = f.id LEFT JOIN res_groups g ON g.id = rel.group_id WHERE m.model = 'hr.employee' AND f.name = 'attendance_state' GROUP BY m.model, f.name, f.id;
+2026-03-26 22:21:09.245 CST [22096] ERROR:  column g.category_id does not exist at character 145
+2026-03-26 22:21:09.245 CST [22096] STATEMENT:  SELECT r.uid, g.name, c.name AS category FROM res_groups_users_rel r JOIN res_groups g ON g.id = r.gid LEFT JOIN ir_module_category c ON c.id = g.category_id WHERE r.uid = 6 ORDER BY c.name NULLS LAST, g.name;
+2026-03-26 22:22:34.651 CST [18752] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:22:34.651 CST [23644] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:22:34.651 CST [15292] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:22:34.652 CST [6132] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:22:34.652 CST [9464] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:22:34.652 CST [28132] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:22:34.652 CST [29024] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:22:34.652 CST [23880] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:22:34.652 CST [12040] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:22:34.652 CST [25472] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-03-26 22:23:30.768 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 22:23:38.188 CST [19624] LOG:  checkpoint complete: wrote 71 buffers (0.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=7.397 s, sync=0.015 s, total=7.421 s; sync files=55, longest=0.001 s, average=0.001 s; distance=242 kB, estimate=3469 kB; lsn=0/F9789D8, redo lsn=0/F978980
+2026-03-26 22:28:30.199 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 22:28:35.838 CST [19624] LOG:  checkpoint complete: wrote 51 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=5.620 s, sync=0.015 s, total=5.639 s; sync files=50, longest=0.002 s, average=0.001 s; distance=167 kB, estimate=3139 kB; lsn=0/F9A25D8, redo lsn=0/F9A2580
+2026-03-26 22:33:30.847 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 22:33:32.424 CST [19624] LOG:  checkpoint complete: wrote 17 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.565 s, sync=0.008 s, total=1.577 s; sync files=13, longest=0.003 s, average=0.001 s; distance=36 kB, estimate=2828 kB; lsn=0/F9AB778, redo lsn=0/F9AB720
+2026-03-26 22:48:30.441 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 22:48:31.349 CST [19624] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.898 s, sync=0.006 s, total=0.909 s; sync files=10, longest=0.002 s, average=0.001 s; distance=33 kB, estimate=2549 kB; lsn=0/F9B3B80, redo lsn=0/F9B3B28
+2026-03-26 23:13:30.390 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 23:13:33.661 CST [19624] LOG:  checkpoint complete: wrote 30 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.257 s, sync=0.010 s, total=3.272 s; sync files=29, longest=0.001 s, average=0.001 s; distance=103 kB, estimate=2304 kB; lsn=0/F9CDAA8, redo lsn=0/F9CDA50
+2026-03-26 23:18:30.666 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 23:18:31.678 CST [19624] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.005 s, sync=0.004 s, total=1.012 s; sync files=12, longest=0.001 s, average=0.001 s; distance=32 kB, estimate=2077 kB; lsn=0/F9D5D20, redo lsn=0/F9D5C90
+2026-03-26 23:48:30.721 CST [19624] LOG:  checkpoint starting: time
+2026-03-26 23:48:34.782 CST [19624] LOG:  checkpoint complete: wrote 39 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.049 s, sync=0.007 s, total=4.061 s; sync files=28, longest=0.001 s, average=0.001 s; distance=164 kB, estimate=1886 kB; lsn=0/F9FEFF0, redo lsn=0/F9FEF98
+2026-03-27 00:18:30.825 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 00:18:32.748 CST [19624] LOG:  checkpoint complete: wrote 18 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.913 s, sync=0.005 s, total=1.923 s; sync files=15, longest=0.001 s, average=0.001 s; distance=58 kB, estimate=1703 kB; lsn=0/FA0D838, redo lsn=0/FA0D7E0
+2026-03-27 00:28:30.762 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 00:28:32.356 CST [19624] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.583 s, sync=0.008 s, total=1.595 s; sync files=15, longest=0.002 s, average=0.001 s; distance=52 kB, estimate=1538 kB; lsn=0/FA1AA18, redo lsn=0/FA1A988
+2026-03-27 00:38:30.357 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 00:38:31.952 CST [19624] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.582 s, sync=0.008 s, total=1.595 s; sync files=15, longest=0.003 s, average=0.001 s; distance=55 kB, estimate=1390 kB; lsn=0/FA289B0, redo lsn=0/FA28958
+2026-03-27 00:48:30.972 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 00:48:32.111 CST [19624] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.129 s, sync=0.007 s, total=1.140 s; sync files=11, longest=0.002 s, average=0.001 s; distance=32 kB, estimate=1254 kB; lsn=0/FA30AF0, redo lsn=0/FA30A98
+2026-03-27 01:08:30.143 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 01:08:31.730 CST [19624] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.578 s, sync=0.006 s, total=1.588 s; sync files=15, longest=0.001 s, average=0.001 s; distance=54 kB, estimate=1134 kB; lsn=0/FA3E3F0, redo lsn=0/FA3E398
+2026-03-27 01:23:30.750 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 01:23:32.337 CST [19624] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.577 s, sync=0.006 s, total=1.588 s; sync files=15, longest=0.001 s, average=0.001 s; distance=54 kB, estimate=1026 kB; lsn=0/FA4BE88, redo lsn=0/FA4BDF8
+2026-03-27 01:48:30.375 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 01:48:31.510 CST [19624] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.126 s, sync=0.005 s, total=1.136 s; sync files=11, longest=0.002 s, average=0.001 s; distance=34 kB, estimate=927 kB; lsn=0/FA54738, redo lsn=0/FA546E0
+2026-03-27 02:13:30.548 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 02:13:32.137 CST [19624] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.578 s, sync=0.007 s, total=1.590 s; sync files=15, longest=0.001 s, average=0.001 s; distance=57 kB, estimate=840 kB; lsn=0/FA62BE0, redo lsn=0/FA62B88
+2026-03-27 02:23:30.145 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 02:23:31.160 CST [19624] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.005 s, sync=0.005 s, total=1.015 s; sync files=11, longest=0.002 s, average=0.001 s; distance=34 kB, estimate=759 kB; lsn=0/FA6B428, redo lsn=0/FA6B3D0
+2026-03-27 02:33:30.173 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 02:33:31.298 CST [19624] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.114 s, sync=0.005 s, total=1.126 s; sync files=11, longest=0.002 s, average=0.001 s; distance=36 kB, estimate=687 kB; lsn=0/FA745A0, redo lsn=0/FA74510
+2026-03-27 02:37:22.817 CST [23100] LOG:  could not reserve shared memory region (addr=0000027E00000000) for child 0000000000000DE8: error code 487
+2026-03-27 02:43:30.304 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 02:43:31.880 CST [19624] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.563 s, sync=0.005 s, total=1.577 s; sync files=15, longest=0.001 s, average=0.001 s; distance=57 kB, estimate=624 kB; lsn=0/FA82BC0, redo lsn=0/FA82B68
+2026-03-27 02:48:30.888 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 02:48:32.015 CST [19624] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.119 s, sync=0.005 s, total=1.128 s; sync files=11, longest=0.002 s, average=0.001 s; distance=36 kB, estimate=565 kB; lsn=0/FA8BCC8, redo lsn=0/FA8BC70
+2026-03-27 03:38:30.106 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 03:38:31.698 CST [19624] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.583 s, sync=0.006 s, total=1.593 s; sync files=15, longest=0.002 s, average=0.001 s; distance=55 kB, estimate=514 kB; lsn=0/FA99BA8, redo lsn=0/FA99B50
+2026-03-27 03:48:30.704 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 03:48:31.840 CST [19624] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.125 s, sync=0.006 s, total=1.136 s; sync files=11, longest=0.002 s, average=0.001 s; distance=31 kB, estimate=466 kB; lsn=0/FAA1A08, redo lsn=0/FAA19B0
+2026-03-27 04:03:30.865 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 04:03:32.452 CST [19624] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.578 s, sync=0.005 s, total=1.588 s; sync files=15, longest=0.001 s, average=0.001 s; distance=56 kB, estimate=425 kB; lsn=0/FAAFA60, redo lsn=0/FAAFA08
+2026-03-27 04:48:30.507 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 04:48:31.641 CST [19624] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.121 s, sync=0.005 s, total=1.135 s; sync files=11, longest=0.002 s, average=0.001 s; distance=32 kB, estimate=385 kB; lsn=0/FAB7B70, redo lsn=0/FAB7B18
+2026-03-27 05:48:30.725 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 05:48:31.856 CST [19624] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.122 s, sync=0.005 s, total=1.131 s; sync files=11, longest=0.002 s, average=0.001 s; distance=31 kB, estimate=350 kB; lsn=0/FABFAD8, redo lsn=0/FABFA80
+2026-03-27 06:08:30.896 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 06:08:32.477 CST [19624] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.569 s, sync=0.009 s, total=1.582 s; sync files=15, longest=0.003 s, average=0.001 s; distance=56 kB, estimate=321 kB; lsn=0/FACDCA8, redo lsn=0/FACDC50
+2026-03-27 06:33:30.512 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 06:33:31.644 CST [19624] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.122 s, sync=0.006 s, total=1.133 s; sync files=11, longest=0.002 s, average=0.001 s; distance=35 kB, estimate=292 kB; lsn=0/FAD68D0, redo lsn=0/FAD6878
+2026-03-27 06:48:30.656 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 06:48:32.015 CST [19624] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.349 s, sync=0.006 s, total=1.359 s; sync files=12, longest=0.002 s, average=0.001 s; distance=39 kB, estimate=267 kB; lsn=0/FAE07C0, redo lsn=0/FAE0768
+2026-03-27 07:48:30.090 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 07:48:31.340 CST [19624] LOG:  checkpoint complete: wrote 14 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.239 s, sync=0.006 s, total=1.250 s; sync files=11, longest=0.002 s, average=0.001 s; distance=38 kB, estimate=244 kB; lsn=0/FAEA240, redo lsn=0/FAEA1B0
+2026-03-27 07:53:30.342 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 07:53:31.366 CST [19624] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.013 s, sync=0.006 s, total=1.024 s; sync files=12, longest=0.001 s, average=0.001 s; distance=33 kB, estimate=223 kB; lsn=0/FAF2810, redo lsn=0/FAF27B8
+2026-03-27 08:03:30.379 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 08:03:32.533 CST [19624] LOG:  checkpoint complete: wrote 21 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.143 s, sync=0.006 s, total=2.155 s; sync files=19, longest=0.001 s, average=0.001 s; distance=56 kB, estimate=206 kB; lsn=0/FB00B88, redo lsn=0/FB00B30
+2026-03-27 08:33:30.550 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 08:33:32.143 CST [19624] LOG:  checkpoint complete: wrote 16 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.580 s, sync=0.006 s, total=1.593 s; sync files=15, longest=0.001 s, average=0.001 s; distance=52 kB, estimate=191 kB; lsn=0/FB0DD98, redo lsn=0/FB0DD40
+2026-03-27 08:48:30.158 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 08:48:31.180 CST [19624] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.012 s, sync=0.006 s, total=1.023 s; sync files=11, longest=0.002 s, average=0.001 s; distance=31 kB, estimate=175 kB; lsn=0/FB15BF0, redo lsn=0/FB15B98
+2026-03-27 08:53:30.182 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 08:53:31.201 CST [19624] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.009 s, sync=0.006 s, total=1.020 s; sync files=12, longest=0.001 s, average=0.001 s; distance=35 kB, estimate=161 kB; lsn=0/FB1E7F0, redo lsn=0/FB1E798
+2026-03-27 09:08:30.207 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 09:08:31.791 CST [19624] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.573 s, sync=0.006 s, total=1.584 s; sync files=15, longest=0.001 s, average=0.001 s; distance=59 kB, estimate=150 kB; lsn=0/FB2D428, redo lsn=0/FB2D398
+2026-03-27 09:13:30.786 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 09:13:38.914 CST [19624] LOG:  checkpoint complete: wrote 73 buffers (0.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=8.109 s, sync=0.014 s, total=8.129 s; sync files=63, longest=0.001 s, average=0.001 s; distance=213 kB, estimate=213 kB; lsn=0/FB628D8, redo lsn=0/FB62848
+2026-03-27 09:28:30.926 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 09:28:32.507 CST [19624] LOG:  checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.572 s, sync=0.005 s, total=1.582 s; sync files=15, longest=0.001 s, average=0.001 s; distance=58 kB, estimate=197 kB; lsn=0/FB710F0, redo lsn=0/FB71098
+2026-03-27 09:38:30.511 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 09:38:34.575 CST [19624] LOG:  checkpoint complete: wrote 37 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.049 s, sync=0.011 s, total=4.064 s; sync files=36, longest=0.001 s, average=0.001 s; distance=123 kB, estimate=190 kB; lsn=0/FB900E8, redo lsn=0/FB90090
+2026-03-27 09:43:30.575 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 09:43:39.627 CST [19624] LOG:  checkpoint complete: wrote 81 buffers (0.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=9.029 s, sync=0.018 s, total=9.052 s; sync files=77, longest=0.001 s, average=0.001 s; distance=230 kB, estimate=230 kB; lsn=0/FBC9B90, redo lsn=0/FBC9B00
+2026-03-27 09:48:30.639 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 09:48:33.014 CST [19624] LOG:  checkpoint complete: wrote 24 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.362 s, sync=0.009 s, total=2.375 s; sync files=23, longest=0.001 s, average=0.001 s; distance=58 kB, estimate=213 kB; lsn=0/FBD84E0, redo lsn=0/FBD8450
+2026-03-27 09:58:30.023 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 09:58:31.038 CST [19624] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.005 s, sync=0.006 s, total=1.016 s; sync files=12, longest=0.002 s, average=0.001 s; distance=36 kB, estimate=195 kB; lsn=0/FBE1868, redo lsn=0/FBE1810
+2026-03-27 10:03:30.035 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 10:03:31.942 CST [19624] LOG:  checkpoint complete: wrote 20 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.898 s, sync=0.005 s, total=1.908 s; sync files=12, longest=0.002 s, average=0.001 s; distance=97 kB, estimate=185 kB; lsn=0/FBFA0A0, redo lsn=0/FBF9FF8
+2026-03-27 10:13:30.940 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 10:13:32.069 CST [19624] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.121 s, sync=0.004 s, total=1.130 s; sync files=10, longest=0.001 s, average=0.001 s; distance=34 kB, estimate=170 kB; lsn=0/FC02BB8, redo lsn=0/FC02B60
+2026-03-27 10:33:30.092 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 10:33:31.204 CST [19624] LOG:  checkpoint complete: wrote 13 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.102 s, sync=0.006 s, total=1.113 s; sync files=11, longest=0.002 s, average=0.001 s; distance=44 kB, estimate=158 kB; lsn=0/FC0DE20, redo lsn=0/FC0DDC8
+2026-03-27 10:48:30.204 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 10:48:32.453 CST [19624] LOG:  checkpoint complete: wrote 23 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.233 s, sync=0.007 s, total=2.249 s; sync files=21, longest=0.001 s, average=0.001 s; distance=59 kB, estimate=148 kB; lsn=0/FC1CCC8, redo lsn=0/FC1CC70
+2026-03-27 10:58:30.474 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 10:58:31.488 CST [19624] LOG:  checkpoint complete: wrote 12 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.006 s, sync=0.005 s, total=1.015 s; sync files=12, longest=0.001 s, average=0.001 s; distance=38 kB, estimate=137 kB; lsn=0/FC268B0, redo lsn=0/FC26858
+2026-03-27 11:13:30.501 CST [19624] LOG:  checkpoint starting: time
+2026-03-27 11:13:31.615 CST [19624] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.104 s, sync=0.005 s, total=1.115 s; sync files=10, longest=0.001 s, average=0.001 s; distance=36 kB, estimate=127 kB; lsn=0/FC2FB48, redo lsn=0/FC2FAB8
+2026-03-27 11:35:07.102 CST [23100] LOG:  server process (PID 11092) was terminated by exception 0xC000013A
+2026-03-27 11:35:07.102 CST [23100] DETAIL:  Failed process was running: COMMIT
+2026-03-27 11:35:07.102 CST [23100] HINT:  See C include file "ntstatus.h" for a description of the hexadecimal value.
+2026-03-27 11:35:07.102 CST [23100] LOG:  terminating any other active server processes
+2026-03-27 11:35:07.107 CST [23100] LOG:  received fast shutdown request
+^C
