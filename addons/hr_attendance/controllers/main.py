@@ -339,6 +339,36 @@ class HrAttendance(http.Controller):
         employee = request.env.user.employee_id
         return self._get_user_attendance_data(employee)
 
+    @http.route('/hr_attendance/payroll_employees', type="jsonrpc", auth="user", readonly=True)
+    def payroll_employees(self):
+        """Return employees with department and wage.
+
+        HR officers/managers see all employees; regular users see only themselves.
+        Returns {'is_manager': bool, 'employee_id': int|false, 'employees': list}.
+        """
+        is_manager = request.env.user.has_group('hr_attendance.group_hr_attendance_officer')
+        current_employee = request.env.user.employee_id
+
+        if is_manager:
+            employees = request.env['hr.employee'].sudo().search([
+                ('active', '=', True),
+                ('department_id', '!=', False),
+            ])
+        else:
+            employees = current_employee.sudo() if current_employee and current_employee.department_id else request.env['hr.employee'].sudo()
+
+        result = [{
+            'id': emp.id,
+            'name': emp.name,
+            'department_id': [emp.department_id.id, emp.department_id.name],
+            'wage': emp.wage or 0,
+        } for emp in employees]
+        return {
+            'is_manager': is_manager,
+            'employee_id': current_employee.id if current_employee else False,
+            'employees': result,
+        }
+
     def has_password(self):
         # With this method we try to know whether it's the user is on trial mode or not.
         # We assume that in trial, people have not configured their password yet and their password should be empty.

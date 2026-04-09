@@ -207,6 +207,7 @@ button{cursor:pointer}
 .wk-block{border-radius:4px;font-size:.62rem;font-weight:700;padding:.18rem .38rem;
   text-align:center;white-space:nowrap;cursor:default;letter-spacing:.02em}
 .wkb-ok{background:var(--ok-l);color:var(--ok);border:1px solid rgba(22,163,74,.2)}
+.wkb-hot{background:var(--err-l);color:var(--err);border:1px solid rgba(220,38,38,.2)}
 .wkb-er{background:var(--err-l);color:var(--err);border:1px solid rgba(220,38,38,.15)}
 .wkb-lv{background:var(--leave-l);color:var(--leave);border:1px solid rgba(124,58,237,.2)}
 .wkb-wk{background:var(--srf2);color:var(--tx3);border:1px dashed var(--bd)}
@@ -369,6 +370,58 @@ tr:hover .ra{opacity:1}
 #init .spin{border-color:rgba(255,255,255,.1);border-top-color:var(--ac-t);width:24px;height:24px;border-width:3px}
 #init p{color:rgba(255,255,255,.28);font-size:.76rem}
 .hid{display:none!important}
+
+/* Department sections in duty view */
+.dept-section{border-radius:var(--r);margin-bottom:.8rem;overflow:hidden;border:1px solid var(--bd)}
+.dept-section-hd{display:flex;align-items:center;gap:.7rem;padding:.48rem .85rem}
+.dsh-name{font-size:.8rem;font-weight:700;color:var(--tx);min-width:70px}
+.dsh-stats{font-size:.7rem;color:var(--tx2);white-space:nowrap}
+.dsh-bar-w{flex:1;height:5px;background:rgba(0,0,0,.08);border-radius:3px;min-width:50px}
+.dsh-bar{height:100%;border-radius:3px;transition:width .5s}
+.dsh-pct{font-size:.72rem;font-weight:700;white-space:nowrap;min-width:30px;text-align:right}
+.dept-duty-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:.55rem;padding:.6rem .75rem}
+
+/* Calendar view */
+.cal-nav{display:flex;align-items:center;gap:.4rem;padding:.6rem 1rem;border-bottom:1px solid var(--bd);background:var(--srf2);flex-shrink:0}
+.cal-nav-lbl{font-size:.95rem;font-weight:700;min-width:110px;text-align:center;color:var(--tx)}
+.cal-wrap{flex:1;overflow-y:auto;padding:.8rem;background:var(--bg)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-dh{text-align:center;font-size:.68rem;font-weight:700;color:var(--tx3);padding:.3rem 0;letter-spacing:.05em}
+.cal-dh:first-child,.cal-dh:last-child{color:var(--err)}
+.cal-day{min-height:88px;background:var(--srf);border:1px solid var(--bd);border-radius:var(--r-s);padding:.3rem .35rem;display:flex;flex-direction:column;gap:.15rem}
+.cal-today{border-color:var(--ac)!important;background:var(--ac-l)}
+.cal-wkend{background:var(--srf2)}
+.cal-other{opacity:.3;pointer-events:none}
+.cal-dn{font-size:.72rem;font-weight:700;color:var(--tx3);flex-shrink:0;line-height:1.2}
+.cal-dn-td{color:var(--ac);font-size:.78rem}
+.att-card{padding:.22rem .3rem;border-radius:3px;font-size:.66rem;border-left:2px solid var(--ok);background:var(--ok-l);cursor:default;line-height:1.4}
+.att-card.ac-live{border-left-color:var(--ok);background:var(--ok-l);animation:cardPulse 2s ease-in-out infinite}
+@keyframes cardPulse{0%,100%{border-left-color:var(--ok)}50%{border-left-color:var(--ac)}}
+.att-card.ac-warn{border-left-color:var(--warn);background:var(--warn-l)}
+.att-card.ac-hot{border-left-color:var(--err);background:var(--err-l)}
+.att-card.ac-short{border-left-color:var(--err);background:var(--err-l)}
+.ac-emp{font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.65rem}
+.ac-row{display:flex;align-items:center;gap:.25rem;color:var(--tx2);font-family:'Courier New',monospace;font-size:.65rem;white-space:nowrap}
+.ac-hrs{font-weight:700;color:var(--tx);font-size:.68rem;margin-top:.05rem}
+/* Absent cards */
+.dc-absent{opacity:.48;filter:grayscale(.85);}
+.dc-absent .dc-nm{color:var(--tx2);}
+/* Weekly editable cells */
+.wk-cell-ed{cursor:pointer;position:relative;transition:background .12s;}
+.wk-cell-ed:hover{background:rgba(13,148,136,.09);border-radius:4px;}
+.wk-cell-ed:hover::after{content:'\f304';font-family:"Font Awesome 6 Free";font-weight:900;
+  position:absolute;top:2px;right:3px;font-size:.58rem;color:var(--ac);opacity:.65;}
+/* 主管調整 calendar */
+.adj-day{cursor:pointer;transition:border-color .12s,background .12s;}
+.adj-day:hover{border-color:var(--ac)!important;background:rgba(13,148,136,.05)!important;}
+.adj-day.cal-holiday{background:rgba(220,38,38,.04)!important;}
+.adj-day.cal-holiday:hover{background:rgba(220,38,38,.09)!important;border-color:var(--err)!important;}
+.adj-day.cal-holiday .cal-dn{color:var(--err);}
+.adj-hol-tag{font-size:.56rem;color:var(--err);font-weight:600;letter-spacing:.02em;margin-bottom:.1rem;}
+.adj-add-hint{font-size:.6rem;color:var(--ac);opacity:0;transition:opacity .12s;text-align:center;padding:.1rem 0;}
+.adj-day:hover .adj-add-hint{opacity:.75;}
+.adj-lv-tag{display:inline-block;padding:.05rem .3rem;border-radius:2px;font-size:.6rem;
+  background:var(--leave-l);color:var(--leave);font-weight:600;margin-bottom:.15rem;}
 </style>
 </head>
 <body>
@@ -401,6 +454,36 @@ tr:hover .ra{opacity:1}
   </div>
 </div>
 
+<!-- 週報表編輯 Modal -->
+<div class="ov" id="wk-mov">
+  <div class="modal">
+    <div class="mhd">
+      <i class="fa fa-calendar-pen" style="color:var(--ac)"></i>
+      <span class="mtit" id="wk-mtit">編輯出勤</span>
+      <button class="mx" onclick="closeWkM()"><i class="fa fa-xmark"></i></button>
+    </div>
+    <div class="mbd">
+      <div id="wk-rec-list" style="margin-bottom:.6rem"></div>
+      <div id="wk-form" style="display:none">
+        <input type="hidden" id="wk-fid"/>
+        <div style="font-size:.74rem;font-weight:600;color:var(--tx2);margin-bottom:.5rem" id="wk-form-lbl">新增記錄</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+          <div class="fg"><label>上班打卡</label><input type="datetime-local" id="wk-fci"/></div>
+          <div class="fg"><label>下班打卡</label><input type="datetime-local" id="wk-fco"/></div>
+        </div>
+        <div style="display:flex;gap:.5rem;justify-content:flex-end;margin-top:.75rem">
+          <button class="btn btn-gh btn-sm" onclick="hideWkForm()">取消</button>
+          <button class="btn btn-pr btn-sm" onclick="saveWkRec()"><i class="fa fa-check"></i> 儲存</button>
+        </div>
+      </div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-gh btn-sm" onclick="closeWkM()">關閉</button>
+      <button class="btn btn-pr btn-sm" onclick="wkNewRec()"><i class="fa fa-plus"></i> 新增記錄</button>
+    </div>
+  </div>
+</div>
+
 <!-- App -->
 <div id="app" class="hid">
   <aside class="sb">
@@ -416,9 +499,12 @@ tr:hover .ra{opacity:1}
       <div class="sb-i on" id="nav-d" onclick="gv('d')"><i class="fa fa-gauge-high"></i> 今日概覽 <span class="sb-pill" id="sb-on">0</span></div>
       <div class="sb-i" id="nav-w" onclick="gv('w')"><i class="fa fa-calendar-week"></i> 週報表</div>
       <div class="sb-i" id="nav-r" onclick="gv('r')"><i class="fa fa-table-list"></i> 出勤記錄</div>
+      <div class="sb-i hid" id="nav-m" onclick="gv('m')"><i class="fa fa-calendar-pen"></i> 主管調整</div>
       <div class="sb-i" id="nav-s" onclick="gv('s')"><i class="fa fa-chart-bar"></i> 統計分析</div>
       <div class="sb-grp">異常提醒</div>
       <div class="sb-i" id="nav-a" onclick="gv('a')"><i class="fa fa-triangle-exclamation"></i> 出勤警示 <span class="sb-pill warn hid" id="sb-anm">0</span></div>
+      <div class="sb-grp">薪資</div>
+      <a class="sb-i" href="payroll_summary.html"><i class="fa fa-file-invoice-dollar"></i> 我的薪資</a>
     </div>
     <div class="sb-foot">
       <div class="sb-clk" id="sb-clk">00:00:00</div>
@@ -447,21 +533,15 @@ tr:hover .ra{opacity:1}
       <!-- 今日概覽 -->
       <div id="vd">
         <div class="kpi-row">
-          <div class="kpi ok"><div class="kpi-hd"><span class="kpi-lbl">當前在班</span><span class="kpi-ic"><i class="fa fa-user-check"></i></span></div><div class="kpi-v" id="kv1">—</div><div class="kpi-d" id="kd1"></div></div>
-          <div class="kpi er"><div class="kpi-hd"><span class="kpi-lbl">今日缺勤</span><span class="kpi-ic"><i class="fa fa-user-xmark"></i></span></div><div class="kpi-v" id="kv2">—</div><div class="kpi-d" id="kd2"></div></div>
+          <div class="kpi ok"><div class="kpi-hd"><span class="kpi-lbl">今日到班</span><span class="kpi-ic"><i class="fa fa-user-check"></i></span></div><div class="kpi-v" id="kv1">—</div><div class="kpi-d" id="kd1"></div></div>
+          <div class="kpi er"><div class="kpi-hd"><span class="kpi-lbl">未到班</span><span class="kpi-ic"><i class="fa fa-user-xmark"></i></span></div><div class="kpi-v" id="kv2">—</div><div class="kpi-d" id="kd2"></div></div>
           <div class="kpi ac"><div class="kpi-hd"><span class="kpi-lbl">平均工時</span><span class="kpi-ic"><i class="fa fa-clock"></i></span></div><div class="kpi-v" id="kv3">—</div><div class="kpi-d" id="kd3"></div></div>
           <div class="kpi wn"><div class="kpi-hd"><span class="kpi-lbl">待審加班</span><span class="kpi-ic"><i class="fa fa-bolt"></i></span></div><div class="kpi-v" id="kv4">—</div><div class="kpi-d" id="kd4"></div></div>
         </div>
 
-        <div class="three-col">
-          <div>
-            <div class="sec-hd"><span class="sec-t">在班人員</span><span class="live-ch"><span class="dot-lv"></span>即時</span><span class="sec-ct" id="duty-ct"></span></div>
-            <div class="duty-grid" id="duty-grid"></div>
-          </div>
-          <div>
-            <div class="sec-hd"><span class="sec-t">部門出勤</span></div>
-            <div class="dept-list" id="dept-chart"></div>
-          </div>
+        <div>
+          <div class="sec-hd"><span class="sec-t">在班人員</span><span class="live-ch"><span class="dot-lv"></span>即時</span><span class="sec-ct" id="duty-ct"></span></div>
+          <div id="duty-grid"></div>
         </div>
 
         <div>
@@ -486,14 +566,16 @@ tr:hover .ra{opacity:1}
           <span class="week-lbl" id="wk-lbl">本週</span>
           <button class="wnb" onclick="chgWk(1)"><i class="fa fa-chevron-right"></i></button>
           <button class="wnb btn-sm" onclick="chgWk(0)" style="width:auto;padding:0 .6rem;font-size:.7rem;margin-left:.3rem">本週</button>
+          <button class="wnb btn-sm" onclick="loadWeekly()" style="width:auto;padding:0 .6rem;font-size:.7rem;margin-left:.3rem" title="重新載入"><i class="fa fa-rotate-right"></i></button>
           <div class="sp"></div>
           <div class="wk-filter">
             <select class="fsl" id="wk-dept" onchange="loadWeekly()"><option value="">全部部門</option></select>
           </div>
           <div class="week-legend">
-            <span class="leg"><span class="leg-dot" style="background:var(--ok-l);border:1px solid rgba(22,163,74,.3)"></span>出勤</span>
+            <span class="leg"><span class="leg-dot" style="background:var(--ok-l);border:1px solid rgba(22,163,74,.3)"></span>正常 8-10h</span>
+            <span class="leg"><span class="leg-dot" style="background:var(--warn-l);border:1px solid rgba(202,138,4,.2)"></span>不足 6-8h</span>
+            <span class="leg"><span class="leg-dot" style="background:var(--err-l);border:1px solid rgba(220,38,38,.15)"></span>缺勤/超時</span>
             <span class="leg"><span class="leg-dot" style="background:var(--leave-l);border:1px solid rgba(124,58,237,.2)"></span>請假</span>
-            <span class="leg"><span class="leg-dot" style="background:var(--err-l);border:1px solid rgba(220,38,38,.15)"></span>缺勤</span>
             <span class="leg"><span class="leg-dot" style="background:var(--srf2);border:1px dashed var(--bd)"></span>假日</span>
           </div>
         </div>
@@ -506,59 +588,81 @@ tr:hover .ra{opacity:1}
 
       <!-- 出勤記錄 -->
       <div id="vr" class="hid">
-        <div class="card">
-          <div class="fbar">
-            <div class="pills">
-              <button class="pill on" data-f="today" onclick="setDF('today')">今日</button>
-              <button class="pill" data-f="yesterday" onclick="setDF('yesterday')">昨日</button>
-              <button class="pill" data-f="week" onclick="setDF('week')">本週</button>
-              <button class="pill" data-f="month" onclick="setDF('month')">本月</button>
-              <button class="pill" data-f="custom" onclick="setDF('custom')">自訂</button>
+        <div style="display:flex;gap:.9rem;height:calc(100vh - 112px);overflow:hidden">
+          <!-- 左：員工清單 -->
+          <div style="width:210px;flex-shrink:0;background:var(--srf);border:1px solid var(--bd);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden">
+            <div style="padding:.5rem .6rem;border-bottom:1px solid var(--bd);background:var(--srf2)">
+              <div class="sw"><i class="fa fa-magnifying-glass"></i>
+                <input class="si" id="ep-srch" type="text" placeholder="搜尋員工…"/></div>
             </div>
-            <div class="cr" id="cr">
-              <input type="date" class="di" id="dfrom" onchange="loadRecs()"/>
-              <span style="color:var(--tx3);font-size:.68rem">–</span>
-              <input type="date" class="di" id="dto" onchange="loadRecs()"/>
+            <div style="padding:.3rem .5rem;border-bottom:1px solid var(--bd)">
+              <select id="ep-dept" style="width:100%;padding:.28rem .4rem;border:1px solid var(--bd);border-radius:var(--r-s);font-size:.74rem;color:var(--tx);background:var(--srf);outline:none"><option value="">全部部門</option></select>
             </div>
-            <div class="fdv"></div>
-            <select class="fsl" id="dept-s" onchange="setDept()"><option value="">全部部門</option></select>
-            <div class="sw"><i class="fa fa-magnifying-glass"></i>
-              <input class="si" id="srch" type="text" placeholder="搜尋員工…" oninput="dSrch()"/></div>
-            <div class="sp"></div>
-            <button class="btn btn-gh btn-sm" onclick="doExport()"><i class="fa fa-arrow-down-to-line"></i></button>
+            <div id="emp-list" style="overflow-y:auto;flex:1"></div>
           </div>
-          <div class="ttbar">
-            <span class="t-ct" id="r-ct">0 筆</span>
-            <div class="sp"></div>
-            <div class="bulk" id="bulk">
-              <span class="bulk-lbl" id="bulk-lbl">已選 0 筆</span>
-              <button class="btn btn-gh btn-sm" onclick="bApprove()"><i class="fa fa-check" style="color:var(--ok)"></i> 批准加班</button>
-              <button class="btn btn-gh btn-sm" onclick="bRefuse()"><i class="fa fa-xmark" style="color:var(--err)"></i> 拒絕加班</button>
-              <button class="btn btn-gh btn-sm" onclick="clrSel()">清除</button>
+          <!-- 右：出勤記錄 -->
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden">
+            <div class="card" style="flex:1;display:flex;flex-direction:column;overflow:hidden;margin:0">
+              <div id="rec-emp-hd" style="display:flex;align-items:center;gap:.55rem;padding:.5rem 1.2rem;border-bottom:1px solid var(--bd);background:var(--srf2);font-size:.82rem;font-weight:600;min-height:40px">
+                <i class="fa fa-users" style="color:var(--ac)"></i>
+                <span id="rec-emp-nm">全部員工</span>
+              </div>
+              <div class="cal-nav">
+                <button class="mnb" onclick="chgCalMonth(-1)"><i class="fa fa-chevron-left"></i></button>
+                <span class="cal-nav-lbl" id="cal-lbl">—</span>
+                <button class="mnb" onclick="chgCalMonth(1)"><i class="fa fa-chevron-right"></i></button>
+                <button class="btn btn-gh btn-sm" onclick="chgCalMonth(0)" style="margin-left:.3rem">本月</button>
+                <div class="sp"></div>
+                <span id="cal-ct" style="font-size:.72rem;color:var(--tx3)"></span>
+                <button class="btn btn-gh btn-sm" onclick="doExport()"><i class="fa fa-arrow-down-to-line"></i> 匯出</button>
+              </div>
+              <div class="cal-wrap" id="cal-wrap">
+                <div style="text-align:center;padding:3rem;color:var(--tx3)"><span class="spin"></span></div>
+              </div>
             </div>
           </div>
-          <div class="twrap" style="max-height:calc(100vh - 265px);overflow-y:auto">
-            <table class="mt">
-              <thead><tr>
-                <th><input type="checkbox" id="sel-all" onchange="togAll()"/></th>
-                <th class="srt" data-f="employee_id" onclick="togSort('employee_id')">員工 <i class="fa fa-sort si2"></i></th>
-                <th class="srt srtd" data-f="check_in" onclick="togSort('check_in')">上班 <i class="fa fa-sort-down si2"></i></th>
-                <th class="srt" data-f="check_out" onclick="togSort('check_out')">下班 <i class="fa fa-sort si2"></i></th>
-                <th class="srt" data-f="worked_hours" onclick="togSort('worked_hours')">工時 <i class="fa fa-sort si2"></i></th>
-                <th>加班</th><th>狀態</th><th></th>
-              </tr></thead>
-              <tbody id="r-tb"></tbody>
-            </table>
+        </div>
+      </div>
+
+      <!-- 主管調整 -->
+      <div id="vm" class="hid">
+        <div style="display:flex;gap:.9rem;height:calc(100vh - 112px);overflow:hidden">
+          <!-- 左：員工清單 -->
+          <div style="width:210px;flex-shrink:0;background:var(--srf);border:1px solid var(--bd);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden">
+            <div style="padding:.5rem .6rem;border-bottom:1px solid var(--bd);background:var(--srf2)">
+              <div class="sw"><i class="fa fa-magnifying-glass"></i>
+                <input class="si" id="adj-srch" type="text" placeholder="搜尋員工…"/></div>
+            </div>
+            <div style="padding:.3rem .5rem;border-bottom:1px solid var(--bd)">
+              <select id="adj-dept" style="width:100%;padding:.28rem .4rem;border:1px solid var(--bd);border-radius:var(--r-s);font-size:.74rem;color:var(--tx);background:var(--srf);outline:none"><option value="">全部部門</option></select>
+            </div>
+            <div id="adj-emp-list" style="overflow-y:auto;flex:1"></div>
           </div>
-          <div class="pag">
-            <span class="pag-inf" id="pag-inf"></span>
-            <div class="sp"></div>
-            <span style="font-size:.66rem;color:var(--tx3)">每頁：</span>
-            <select class="psz" id="psz" onchange="chgPsz()">
-              <option value="25">25</option><option value="50" selected>50</option>
-              <option value="100">100</option><option value="200">200</option>
-            </select>
-            <div class="pbtns" id="pbtns"></div>
+          <!-- 右：調整月曆 -->
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden">
+            <div class="card" style="flex:1;display:flex;flex-direction:column;overflow:hidden;margin:0">
+              <div id="adj-emp-hd" style="display:flex;align-items:center;gap:.55rem;padding:.5rem 1.2rem;border-bottom:1px solid var(--bd);background:var(--srf2);font-size:.82rem;font-weight:600;min-height:40px">
+                <i class="fa fa-user-pen" style="color:var(--ac)"></i>
+                <span id="adj-emp-nm">請選擇員工</span>
+                <span style="font-size:.68rem;color:var(--tx3);font-weight:400;margin-left:.2rem">— 點選日期可新增 / 修改出勤記錄</span>
+              </div>
+              <div class="cal-nav">
+                <button class="mnb" onclick="chgAdjMonth(-1)"><i class="fa fa-chevron-left"></i></button>
+                <span class="cal-nav-lbl" id="adj-cal-lbl">—</span>
+                <button class="mnb" onclick="chgAdjMonth(1)"><i class="fa fa-chevron-right"></i></button>
+                <button class="btn btn-gh btn-sm" onclick="chgAdjMonth(0)" style="margin-left:.3rem">本月</button>
+                <button class="btn btn-gh btn-sm" onclick="loadAdjCal()" style="margin-left:.3rem" title="重新從伺服器載入最新資料"><i class="fa fa-rotate-right"></i></button>
+                <div class="sp"></div>
+                <span style="font-size:.7rem;color:var(--tx3)">
+                  <span style="display:inline-flex;align-items:center;gap:.25rem"><span style="width:8px;height:8px;border-radius:50%;background:#f87171;display:inline-block"></span>國定假日</span>
+                  &nbsp;
+                  <span style="display:inline-flex;align-items:center;gap:.25rem"><span style="width:8px;height:8px;border-radius:50%;background:var(--leave);display:inline-block"></span>請假</span>
+                </span>
+              </div>
+              <div class="cal-wrap" id="adj-cal-wrap">
+                <div style="text-align:center;padding:3rem;color:var(--tx3)"><i class="fa fa-arrow-left" style="margin-right:.4rem"></i>請先選擇員工</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -584,6 +688,29 @@ tr:hover .ra{opacity:1}
           <div class="card">
             <div class="card-hd"><span class="card-t">本月請假類型</span></div>
             <div class="chart-wrap chart-h220"><canvas id="leave-canvas"></canvas></div>
+          </div>
+        </div>
+        <!-- 本月出勤統計表 -->
+        <div class="card">
+          <div class="card-hd">
+            <span class="card-t">本月出勤統計</span>
+            <span style="font-size:.72rem;color:var(--tx3);margin-left:.6rem">應工作天數：<b id="att-stat-req" style="color:var(--tx)">—</b></span>
+          </div>
+          <div class="fbar" style="padding:.45rem .8rem;gap:.25rem">
+            <div class="pills" id="att-stat-pills">
+              <button class="pill on" data-dept="">全部</button>
+            </div>
+          </div>
+          <div class="twrap" style="max-height:360px;overflow-y:auto">
+            <table class="mt">
+              <thead><tr>
+                <th>員工</th><th>部門</th>
+                <th class="num">應工作天數</th>
+                <th class="num">已工作天數</th>
+                <th class="num">未工作天數</th>
+              </tr></thead>
+              <tbody id="att-stat-body"><tr class="tr-mt"><td colspan="5">載入中…</td></tr></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -621,11 +748,44 @@ const CHART_DEFAULTS={
 
 const S={
   view:'d', recs:[], total:0, pg:0, pgSz:50,
-  df:'today', dfrom:'', dto:'', dept:'', srch:'',
+  df:'today', dfrom:'', dto:'', dept:'', srch:'', empId:null, empList:[],
+  calYear:new Date().getFullYear(), calMonth:new Date().getMonth(), calRecs:[],
   sf:'check_in', sd:'desc', sel:new Set(),
-  onDuty:[], depts:[], coId:null, uid:null,
-  wkOff:0, anomCount:0
+  onDuty:[], empDeptMap:[], depts:[], coId:null, uid:null,
+  wkOff:0, anomCount:0,
+  isAdmin:false, wkAttMap:{}, wkEmps:[], wkCtx:null,
+  adjEmpId:null, adjEmpNm:'', adjYear:new Date().getFullYear(), adjMonth:new Date().getMonth(), adjRecs:[], adjLeaves:[], adjEmpList:[]
 };
+
+// Taiwan 國定假日 ROC 115年（依行政院人事行政總處公告）
+// 2026年起取消補班制度，改為「補假不補班」
+const HOLIDAYS_TW=new Set([
+  '2026-01-01', // 元旦（四）
+  '2026-02-15', // 小年夜（日）— 新增國定假日
+  '2026-02-16', // 除夕（一）
+  '2026-02-17', // 春節初一（二）
+  '2026-02-18', // 春節初二（三）
+  '2026-02-19', // 春節初三（四）
+  '2026-02-20', // 小年夜補假（五）— 2/15 週日→2/20 週五
+  '2026-02-27', // 和平紀念日補假（五）— 2/28 週六→2/27 週五
+  '2026-02-28', // 和平紀念日（六）
+  '2026-04-03', // 兒童節補假（五）— 4/4 週六→4/3 週五
+  '2026-04-04', // 兒童節（六）
+  '2026-04-05', // 清明節（日）
+  '2026-04-06', // 清明節補假（一）— 4/5 週日→4/6 週一
+  '2026-05-01', // 勞動節（五）
+  '2026-06-19', // 端午節（五）
+  '2026-09-25', // 中秋節（五）
+  '2026-09-28', // 教師節/孔子誕辰（一）— 新增國定假日
+  '2026-10-09', // 國慶日補假（五）— 10/10 週六→10/9 週五
+  '2026-10-10', // 國慶日（六）
+  '2026-10-25', // 光復節（日）— 新增國定假日
+  '2026-10-26', // 光復節補假（一）— 10/25 週日→10/26 週一
+  '2026-12-25', // 行憲紀念日（五）— 新增國定假日
+]);
+
+// 2026年起無補班日
+const MAKEUP_WORK_TW=new Set([]);
 
 // RPC
 async function rpc(route,params){
@@ -633,7 +793,14 @@ async function rpc(route,params){
     headers:{'Content-Type':'application/json'},
     body:JSON.stringify({jsonrpc:'2.0',method:'call',id:Date.now(),params:params||{}})});
   const j=await r.json();
-  if(j.error)throw j.error;
+  if(j.error){
+    const msg=j.error.message||j.error.data?.message||'';
+    if(msg.includes('Session')||j.error.code===100){
+      window.location.href='/web/login?redirect='+encodeURIComponent(location.pathname);
+      return;
+    }
+    throw j.error;
+  }
   return j.result;
 }
 async function orm(m,fn,a,k){return rpc('/web/dataset/call_kw',{model:m,method:fn,args:a||[],kwargs:k||{}});}
@@ -649,6 +816,40 @@ function fh(h){
   const hh=Math.floor(Math.abs(h)),mm=Math.round((Math.abs(h)-hh)*60);
   return`${hh}h ${String(mm).padStart(2,'0')}m`;
 }
+
+/* ── 午休 & 統一卡片顏色 ── */
+const LUNCH_BREAK=0.5; // 30 分鐘午休
+// 淨工時：出勤 ≥8h 才扣午休（半天班 / 短班不扣）
+function netH(wh){return wh>=8?wh-LUNCH_BREAK:wh;}
+// 卡片顏色 class（月曆卡片 / 調整日曆）
+//   上班中 → ac-live(綠)  |  8-10h → 預設(綠)  |  >10h → ac-hot(紅)
+//   6-8h → ac-warn(黃)    |  <6h → ac-short(紅)
+function cardCls(wh,active){
+  if(active)return 'ac-live';
+  const n=netH(wh);
+  if(n>=8&&n<=10)return '';       // 預設綠色
+  if(n>10)return 'ac-hot';        // 超時紅
+  if(n>=6)return 'ac-warn';       // 偏低黃
+  return 'ac-short';              // 嚴重不足紅
+}
+// 週報格 class
+function weekCls(wh){
+  const n=netH(wh);
+  if(n>10)return 'wkb-hot';
+  if(n>=8)return 'wkb-ok';
+  if(n>=6)return 'wkb-na';
+  return 'wkb-er';
+}
+// 紀錄表文字 class
+function dvCls(wh,active){
+  if(active)return 'dv-live';
+  const n=netH(wh);
+  if(n>10)return 'dv-hot';
+  if(n>=8)return '';              // 正常無色
+  if(n>=6)return 'dv-ot';        // 偏低用 warn 色
+  return 'dv-hot';               // 嚴重不足用 red
+}
+
 function lv(ci){const d=frU(ci);return d?fh((Date.now()-d.getTime())/3600000):'—';}
 function todRange(){
   const n=new Date(),s=new Date(n.getFullYear(),n.getMonth(),n.getDate());
@@ -664,10 +865,10 @@ function rng(f){
   return[s,e];
 }
 function dom(){
-  const[f,t]=rng(S.df);
-  const d=[['check_in','>=',toU(f)],['check_in','<=',toU(t)]];
-  if(S.dept)d.push(['employee_id.department_id','=',parseInt(S.dept)]);
-  if(S.srch.trim())d.push(['employee_id.name','ilike',S.srch.trim()]);
+  const start=new Date(S.calYear,S.calMonth,1);
+  const end=new Date(S.calYear,S.calMonth+1,0,23,59,59);
+  const d=[['check_in','>=',toU(start)],['check_in','<=',toU(end)]];
+  if(S.empId) d.push(['employee_id','=',S.empId]);
   return d;
 }
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -697,10 +898,20 @@ async function init(){
     }
   }catch(e){location.replace('/web/login?redirect='+encodeURIComponent(location.href));return;}
 
+  try{
+    S.isAdmin=await rpc('/web/dataset/call_kw',{model:'res.users',method:'has_group',args:[[S.uid],'hr_attendance.group_hr_attendance_officer'],kwargs:{}});
+  }catch(e){console.warn('has_group check failed',e);S.isAdmin=false;}
+
+  // 管理員專屬功能
+  if(S.isAdmin){
+    document.getElementById('nav-m').classList.remove('hid');
+  }
+
   const dp=await orm('hr.department','search_read',[[]],{fields:['id','name'],order:'name asc'});
   S.depts=dp||[];
   ['dept-s','wk-dept'].forEach(id=>{
     const el=document.getElementById(id);
+    if(!el)return;
     S.depts.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.name;el.appendChild(o);});
   });
 
@@ -709,8 +920,20 @@ async function init(){
   document.getElementById('init').classList.add('hid');
   document.getElementById('app').classList.remove('hid');
 
+  // Weekly edit delegation (admin only)
+  document.getElementById('wk-wrap').addEventListener('click',function(ev){
+    if(!S.isAdmin)return;
+    const cell=ev.target.closest('[data-wkeid]');
+    if(!cell)return;
+    openWkEdit(parseInt(cell.dataset.wkeid),cell.dataset.wkename,cell.dataset.wkdate);
+  });
+
   setInterval(liveRef,10000);
   setInterval(()=>Promise.all([loadKPI(),loadDuty()]),120000);
+
+  // URL hash deep-link（從 fill_attendance.html 跳回時自動切 tab）
+  const _hash=location.hash.slice(1);
+  if(['d','w','r','m','s','a'].includes(_hash)){gv(_hash);}
 }
 
 // KPI
@@ -718,7 +941,7 @@ async function loadKPI(){
   try{
     const[s,e]=todRange();
     const[ec,on,tr]=await Promise.all([
-      orm('hr.employee','search_count',[[['active','=',true]]],{}),
+      orm('hr.employee','search_count',[[['active','=',true],['department_id','!=',false]]],{}),
       orm('hr.attendance','search_count',[[['check_out','=',false]]],{}),
       orm('hr.attendance','search_read',[[['check_in','>=',toU(s)],['check_in','<=',toU(e)]]],
         {fields:['employee_id','worked_hours','check_out','overtime_status'],limit:1000})
@@ -727,14 +950,23 @@ async function loadKPI(){
     try{leaves=await orm('hr.leave','search_read',[[['date_from','<=',toU(e)],['date_to','>=',toU(s)],['state','=','validate']]],
       {fields:['employee_id'],limit:500});}catch(e){}
 
-    const done=(tr||[]).filter(r=>r.check_out);
+    // 取得有部門的員工 ID，過濾未分部
+    const deptEmpIds=new Set(
+      (await orm('hr.employee','search',[[['active','=',true],['department_id','!=',false]]],{limit:false}))
+    );
+    const eid=r=>Array.isArray(r.employee_id)?r.employee_id[0]:r.employee_id;
+    const trD=(tr||[]).filter(r=>deptEmpIds.has(eid(r)));
+    const lvsD=(leaves||[]).filter(r=>deptEmpIds.has(eid(r)));
+
+    const done=trD.filter(r=>r.check_out);
     const avg=done.length?done.reduce((a,r)=>a+(r.worked_hours||0),0)/done.length:0;
-    const otp=(tr||[]).filter(r=>r.overtime_status==='pending').length;
-    const empIn=new Set([...(tr||[]).map(r=>Array.isArray(r.employee_id)?r.employee_id[0]:r.employee_id),
-      ...(leaves||[]).map(r=>Array.isArray(r.employee_id)?r.employee_id[0]:r.employee_id)]).size;
+    const otp=trD.filter(r=>r.overtime_status==='pending').length;
+    const empIn=new Set([...trD.map(r=>eid(r)),...lvsD.map(r=>eid(r))]).size;
+
     const ab=Math.max(0,ec-empIn);
 
-    set('kv1',on);set('kd1',`共 ${ec} 位員工`);
+    const todayIn=new Set(trD.map(r=>eid(r))).size;
+    set('kv1',todayIn);set('kd1',`共 ${ec} 位員工`);
     set('kv2',ab);set('kd2',`${leaves.length} 人請假中`);
     set('kv3',fh(avg));set('kd3',`${done.length} 班已結束`);
     set('kv4',otp);set('kd4','待審核');
@@ -745,9 +977,13 @@ async function loadKPI(){
 // On Duty
 async function loadDuty(){
   try{
-    const r=await orm('hr.attendance','search_read',[[['check_out','=',false]]],
-      {fields:['employee_id','check_in'],order:'check_in asc',limit:100});
-    S.onDuty=r||[];renderDuty();loadDeptChart();
+    const[r,empDept]=await Promise.all([
+      orm('hr.attendance','search_read',[[['check_out','=',false]]],
+        {fields:['employee_id','check_in'],order:'check_in asc',limit:100}),
+      orm('hr.employee','search_read',[[['active','=',true],['department_id','!=',false]]],{fields:['id','name','department_id'],order:'name asc',limit:1000})
+    ]);
+    S.onDuty=r||[];S.empDeptMap=empDept||[];
+    renderDuty();
   }catch(e){console.error('duty',e);}
 }
 function renderDuty(){
@@ -755,58 +991,81 @@ function renderDuty(){
   const n=S.onDuty.length;
   set('duty-ct',`${n} 人在班`);
   if(!n){g.innerHTML='<div class="duty-mt"><i class="fa fa-moon" style="margin-right:.4rem;opacity:.25"></i>目前無人在班</div>';return;}
-  g.innerHTML=S.onDuty.map(r=>{
+
+  // 部門色盤
+  const PAL=[
+    {bg:'rgba(13,148,136,.07)',hd:'rgba(13,148,136,.14)',ac:'#0d9488'},
+    {bg:'rgba(37,99,235,.06)',hd:'rgba(37,99,235,.12)',ac:'#2563eb'},
+    {bg:'rgba(124,58,237,.06)',hd:'rgba(124,58,237,.12)',ac:'#7c3aed'},
+    {bg:'rgba(202,138,4,.07)',hd:'rgba(202,138,4,.13)',ac:'#ca8a04'},
+    {bg:'rgba(220,38,38,.06)',hd:'rgba(220,38,38,.11)',ac:'#dc2626'},
+    {bg:'rgba(22,163,74,.06)',hd:'rgba(22,163,74,.12)',ac:'#16a34a'},
+    {bg:'rgba(8,145,178,.06)',hd:'rgba(8,145,178,.12)',ac:'#0891b2'},
+  ];
+
+  // 建立部門統計（含全員）
+  const deptInfo={};
+  (S.empDeptMap||[]).forEach(e=>{
+    const did=Array.isArray(e.department_id)?e.department_id[0]:'__none__';
+    const dnm=Array.isArray(e.department_id)?e.department_id[1]:'\u672a\u5206\u90e8';
+    if(!deptInfo[did])deptInfo[did]={name:dnm,total:0,records:[],absentEmps:[]};
+    deptInfo[did].total++;
+    deptInfo[did].absentEmps.push(e); // 先全放，等下過濾在班
+  });
+
+  // 把在班記錄放入部門，同時從 absentEmps 移除
+  const onDutyIds=new Set();
+  S.onDuty.forEach(r=>{
     const eid=Array.isArray(r.employee_id)?r.employee_id[0]:r.employee_id;
-    const enm=Array.isArray(r.employee_id)?r.employee_id[1]:'?';
-    return`<div class="dc">
-      <div class="dc-top">
-        <img class="dc-av" src="/web/image/hr.employee/${eid}/image_128" alt="" onerror="this.src='/web/static/img/placeholder.png'"/>
-        <div><div class="dc-nm">${esc(enm)}</div><div class="dc-dp" id="dd-${eid}">—</div></div>
-      </div>
-      <div class="dc-row">
-        <span class="dc-since">自 ${ft(frU(r.check_in))}</span>
-        <span class="dc-dur" id="dl-${r.id}">${lv(r.check_in)}</span>
-      </div>
-    </div>`;
-  }).join('');
-  const eids=[...new Set(S.onDuty.map(r=>Array.isArray(r.employee_id)?r.employee_id[0]:r.employee_id))];
-  orm('hr.employee','read',[eids],{fields:['id','department_id']}).then(es=>{
-    if(!es)return;
-    es.forEach(e=>{const el=document.getElementById(`dd-${e.id}`);if(el)el.textContent=Array.isArray(e.department_id)?e.department_id[1]:'—';});
-  }).catch(()=>{});
+    onDutyIds.add(eid);
+    const emp=(S.empDeptMap||[]).find(e=>e.id===eid);
+    const did=emp&&Array.isArray(emp.department_id)?emp.department_id[0]:'__none__';
+    if(!deptInfo[did])deptInfo[did]={name:'\u672a\u5206\u90e8',total:1,records:[],absentEmps:[]};
+    deptInfo[did].records.push(r);
+  });
+  // 移除在班的人從 absentEmps
+  Object.values(deptInfo).forEach(d=>{d.absentEmps=d.absentEmps.filter(e=>!onDutyIds.has(e.id));});
+
+  let ci=0,html='';
+  Object.values(deptInfo).filter(d=>d.total>0).sort((a,b)=>b.records.length-a.records.length).forEach(dept=>{
+    const col=PAL[ci++%PAL.length];
+    const pct=dept.total?Math.round(dept.records.length/dept.total*100):0;
+    html+=`<div class="dept-section" style="background:${col.bg};border-left:3px solid ${col.ac}">`;
+    html+=`<div class="dept-section-hd" style="background:${col.hd}">`;
+    html+=`<span class="dsh-name">${esc(dept.name)}</span>`;
+    html+=`<span class="dsh-stats">${dept.records.length} / ${dept.total} 人在班</span>`;
+    html+=`<div class="dsh-bar-w"><div class="dsh-bar" style="width:${pct}%;background:${col.ac}"></div></div>`;
+    html+=`<span class="dsh-pct" style="color:${col.ac}">${pct}%</span>`;
+    html+=`</div><div class="dept-duty-grid">`;
+    // 在班卡片（彩色）
+    dept.records.forEach(r=>{
+      const eid=Array.isArray(r.employee_id)?r.employee_id[0]:r.employee_id;
+      const enm=Array.isArray(r.employee_id)?r.employee_id[1]:'?';
+      html+=`<div class="dc">
+        <div class="dc-top">
+          <img class="dc-av" src="/web/image/hr.employee/${eid}/image_128" alt="" onerror="this.src='/web/static/img/placeholder.png'"/>
+          <div><div class="dc-nm">${esc(enm)}</div><div class="dc-dp" style="color:${col.ac};font-size:.65rem">\u5728\u73ed\u4e2d</div></div>
+        </div>
+        <div class="dc-row">
+          <span class="dc-since">\u81ea ${ft(frU(r.check_in))}</span>
+          <span class="dc-dur" id="dl-${r.id}">${lv(r.check_in)}</span>
+        </div>
+      </div>`;
+    });
+    // 未出勤卡片（灰色）
+    dept.absentEmps.forEach(e=>{
+      html+=`<div class="dc dc-absent">
+        <div class="dc-top">
+          <img class="dc-av" src="/web/image/hr.employee/${e.id}/image_128" alt="" onerror="this.src='/web/static/img/placeholder.png'"/>
+          <div><div class="dc-nm">${esc(e.name)}</div><div class="dc-dp" style="color:var(--tx3);font-size:.65rem">\u672a\u51fa\u52e4</div></div>
+        </div>
+      </div>`;
+    });
+    html+=`</div></div>`;
+  });
+  g.innerHTML=html;
 }
 
-async function loadDeptChart(){
-  try{
-    const[s,e]=todRange();
-    const deptEmps=await orm('hr.employee','read_group',[[['active','=',true]]],['department_id'],['department_id']);
-    if(!deptEmps||!deptEmps.length){document.getElementById('dept-chart').innerHTML='<div class="a-none">無部門資料</div>';return;}
-    const attRecs=await orm('hr.attendance','search_read',[[['check_in','>=',toU(s)],['check_out','=',false]]],
-      {fields:['employee_id'],limit:500});
-    const onDutyEids=new Set((attRecs||[]).map(r=>Array.isArray(r.employee_id)?r.employee_id[0]:r.employee_id));
-    const empDept=await orm('hr.employee','search_read',[[['active','=',true]]],{fields:['id','department_id'],limit:1000});
-    const deptOn={};
-    (empDept||[]).forEach(e=>{
-      const did=Array.isArray(e.department_id)?e.department_id[0]:e.department_id;
-      if(!did)return;
-      if(!deptOn[did])deptOn[did]={on:0,total:0,name:Array.isArray(e.department_id)?e.department_id[1]:'?'};
-      deptOn[did].total++;
-      if(onDutyEids.has(e.id))deptOn[did].on++;
-    });
-    const rows=Object.values(deptOn).sort((a,b)=>b.on-a.on).slice(0,8);
-    if(!rows.length){document.getElementById('dept-chart').innerHTML='<div class="a-none">無資料</div>';return;}
-    document.getElementById('dept-chart').innerHTML=rows.map(d=>{
-      const pct=d.total?Math.round(d.on/d.total*100):0;
-      const col=pct>=80?'var(--ok)':pct>=50?'var(--ac)':'var(--err)';
-      return`<div class="dept-row">
-        <span class="dept-nm">${esc(d.name)}</span>
-        <div class="dept-bar-w"><div class="dept-bar" style="width:${pct}%;background:${col}"></div></div>
-        <span class="dept-pct" style="color:${col}">${pct}%</span>
-        <span class="dept-ct">${d.on}/${d.total}</span>
-      </div>`;
-    }).join('');
-  }catch(e){console.error('dept',e);}
-}
 
 // Today table
 async function loadToday(){
@@ -826,7 +1085,7 @@ async function loadToday(){
           <div class="en">${esc(enm)}</div></div></td>
         <td><span class="tv tv-ci">${ft(ci)}</span></td>
         <td><span class="tv">${ft(co)}</span></td>
-        <td><span class="dv ${act?'dv-live':''}" ${act?`data-ci="${rec.check_in}"`:''}>${act?lv(rec.check_in):fh(rec.worked_hours)}</span></td>
+        <td><span class="dv ${dvCls(rec.worked_hours||0,act)}" ${act?`data-ci="${rec.check_in}"`:''}>${act?lv(rec.check_in):fh(netH(rec.worked_hours||0))}</span></td>
         <td><span class="badge ${act?'b-on':'b-off'}">${act?'在班':'已完成'}</span></td>
         <td><div class="ra">
           <button class="rbtn ed" onclick="openE(${rec.id})" title="編輯"><i class="fa fa-pen"></i></button>
@@ -857,7 +1116,7 @@ async function loadWeekly(){
 
   try{
     const wkDept=document.getElementById('wk-dept').value;
-    const empDomain=[['active','=',true]];
+    const empDomain=[['active','=',true],['department_id','!=',false]];
     if(wkDept)empDomain.push(['department_id','=',parseInt(wkDept)]);
     const emps=await orm('hr.employee','search_read',[empDomain],
       {fields:['id','name','department_id','image_128'],order:'department_id,name asc',limit:200});
@@ -874,15 +1133,18 @@ async function loadWeekly(){
     ]],{fields:['employee_id','date_from','date_to','holiday_status_id'],limit:1000});}catch(e){}
 
     // Build maps
-    const attMap={};// empId -> { 'YYYY-MM-DD': {h, partial} }
+    const attMap={};// empId -> { 'YYYY-MM-DD': {h, n, recs} }
     (attRecs||[]).forEach(r=>{
       const eid=Array.isArray(r.employee_id)?r.employee_id[0]:r.employee_id;
       const d=ymd(frU(r.check_in));
       if(!attMap[eid])attMap[eid]={};
-      if(!attMap[eid][d])attMap[eid][d]={h:0,n:0};
+      if(!attMap[eid][d])attMap[eid][d]={h:0,n:0,recs:[]};
       attMap[eid][d].h+=(r.worked_hours||0);
       attMap[eid][d].n++;
+      attMap[eid][d].recs.push({id:r.id,check_in:r.check_in,check_out:r.check_out});
     });
+    S.wkAttMap=attMap;
+    S.wkEmps=emps||[];
     const leaveMap={};// empId -> Set of 'YYYY-MM-DD'
     (leaveRecs||[]).forEach(r=>{
       const eid=Array.isArray(r.employee_id)?r.employee_id[0]:r.employee_id;
@@ -895,7 +1157,13 @@ async function loadWeekly(){
     });
 
     const today=ymd(new Date());
-    const isWeekend=d=>[0,6].includes(new Date(d).getDay());
+    // 判斷是否為休假日：國定假日 or (週末且非補班日)
+    const isOff=d=>{
+      if(HOLIDAYS_TW.has(d)) return true;
+      const dow=new Date(d+'T00:00:00').getDay();
+      if((dow===0||dow===6)&&!MAKEUP_WORK_TW.has(d)) return true;
+      return false;
+    };
 
     // Build table
     const dayHeaders=days.map((d,i)=>{
@@ -906,19 +1174,21 @@ async function loadWeekly(){
     const rows=(emps||[]).map(emp=>{
       const cells=days.map(d=>{
         const dk=ymd(d);
-        const wkend=isWeekend(dk);
+        const off=isOff(dk);
         const onLeave=leaveMap[emp.id]&&leaveMap[emp.id].has(dk);
         const att=attMap[emp.id]&&attMap[emp.id][dk];
         let block='';
-        if(wkend&&!att&&!onLeave){block=`<span class="wk-block wkb-wk">假日</span>`;}
+        if(off&&!att&&!onLeave){block=`<span class="wk-block wkb-wk">假日</span>`;}
         else if(onLeave&&!att){block=`<span class="wk-block wkb-lv">請假</span>`;}
         else if(att){
           const h=att.h;
-          const cls=h>=7?'wkb-ok':h>=4?'wkb-na':'wkb-na';
-          block=`<span class="wk-block ${cls}" title="${fh(h)}">${fh(h)}</span>`;
+          const cls=weekCls(h);
+          const nh=netH(h);
+          block=`<span class="wk-block ${cls}" title="出勤${fh(h)} / 實際${fh(nh)}">${fh(nh)}</span>`;
         } else if(dk>today){block='';} // future
         else{block=`<span class="wk-block wkb-er">缺勤</span>`;}
-        return`<td><div class="wk-cell">${block}</div></td>`;
+        const edAttr=S.isAdmin?` data-wkeid="${emp.id}" data-wkdate="${dk}" data-wkename="${esc(emp.name)}"`:'' ;
+        return`<td${edAttr}><div class="wk-cell${S.isAdmin?' wk-cell-ed':''}">${block}</div></td>`;
       }).join('');
 
       const dept=Array.isArray(emp.department_id)?emp.department_id[1]:'';
@@ -933,11 +1203,153 @@ async function loadWeekly(){
 
     wrap.innerHTML=`<table class="week-table">
       <thead><tr>
-        <th class="emp-col">員工（${(emps||[]).length} 人）</th>${dayHeaders}
+        <th class="emp-col">員工（${(emps||[]).length} 人）${S.isAdmin?'<span style="font-size:.62rem;color:var(--ac);margin-left:.4rem;font-weight:400"><i class="fa fa-pen"></i> 點格編輯</span>':''}</th>${dayHeaders}
       </tr></thead>
       <tbody>${rows||'<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--tx3)">無員工資料</td></tr>'}</tbody>
     </table>`;
   }catch(e){console.error('weekly',e);wrap.innerHTML='<div style="padding:2rem;text-align:center;color:var(--err)">載入失敗</div>';}
+}
+
+// Employee list panel
+async function loadEmpList(){
+  try{
+    const emps = await orm('hr.employee','search_read',[[['active','=',true]]],
+      {fields:['id','name','department_id'],order:'department_id,name asc',limit:500});
+    S.empList = emps || [];
+    const depts = new Map();
+    S.empList.forEach(e=>{
+      if(Array.isArray(e.department_id)) depts.set(e.department_id[0], e.department_id[1]);
+    });
+    const sel = document.getElementById('ep-dept');
+    if(sel){
+      sel.innerHTML = '<option value="">\u5168\u90e8\u90e8\u9580</option>'
+        + [...depts.entries()].map(([id,nm])=>`<option value="${id}">${esc(nm)}</option>`).join('');
+      sel.onchange = renderEmpList;
+    }
+    const srchEl = document.getElementById('ep-srch');
+    if(srchEl){ let t; srchEl.oninput = ()=>{ clearTimeout(t); t=setTimeout(renderEmpList,250); }; }
+    renderEmpList();
+    if(S.empList.length) selEmp(S.empList[0].id, S.empList[0].name);
+  }catch(e){ console.error('loadEmpList',e); }
+}
+function renderEmpList(){
+  const srch = (document.getElementById('ep-srch')?.value||'').trim().toLowerCase();
+  const deptId = document.getElementById('ep-dept')?.value || '';
+  const list = document.getElementById('emp-list');
+  if(!list) return;
+  const filtered = S.empList.filter(e=>{
+    if(deptId && String(Array.isArray(e.department_id)?e.department_id[0]:'')!==deptId) return false;
+    if(srch && !e.name.toLowerCase().includes(srch)) return false;
+    return true;
+  });
+  list.innerHTML = filtered.map(e=>{
+    const dept = Array.isArray(e.department_id)?e.department_id[1]:'\u672a\u5206\u90e8';
+    const on = S.empId===e.id ? 'background:var(--ac-l);border-left:3px solid var(--ac)' : 'border-left:3px solid transparent';
+    return `<div data-eid="${e.id}" style="display:flex;align-items:center;gap:.5rem;padding:.5rem .65rem;cursor:pointer;border-bottom:1px solid var(--bd);transition:background .12s;${on}">
+      <img src="/web/image/hr.employee/${e.id}/image_128" alt="" onerror="this.src='/web/static/img/placeholder.png'" style="width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--bd);flex-shrink:0"/>
+      <div style="min-width:0">
+        <div style="font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(e.name)}</div>
+        <div style="font-size:.64rem;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(dept)}</div>
+      </div>
+    </div>`;
+  }).join('');
+  list.onclick = function(ev){
+    const item = ev.target.closest('[data-eid]');
+    if(!item) return;
+    const id = parseInt(item.dataset.eid);
+    const emp = S.empList.find(e=>e.id===id);
+    if(emp) selEmp(emp.id, emp.name);
+  };
+}
+function selEmp(id, name){
+  S.empId = id; S.pg = 0;
+  renderEmpList();
+  const nmEl = document.getElementById('rec-emp-nm');
+  if(nmEl) nmEl.textContent = name||'\u5168\u90e8\u54e1\u5de5';
+  const hd = document.getElementById('rec-emp-hd');
+  if(hd){
+    hd.innerHTML = id
+      ? `<img src="/web/image/hr.employee/${id}/image_128" alt="" onerror="this.src='/web/static/img/placeholder.png'" style="width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid var(--bd)"/><span id="rec-emp-nm">${esc(name)}</span>`
+      : `<i class="fa fa-users" style="color:var(--ac)"></i><span id="rec-emp-nm">\u5168\u90e8\u54e1\u5de5</span>`;
+  }
+  loadCalRecs();
+}
+
+// Calendar
+async function loadCalRecs(){
+  const wrap=document.getElementById('cal-wrap');
+  if(wrap) wrap.innerHTML='<div style="text-align:center;padding:3rem;color:var(--tx3)"><span class="spin"></span></div>';
+  try{
+    const start=new Date(S.calYear,S.calMonth,1);
+    const end=new Date(S.calYear,S.calMonth+1,0,23,59,59);
+    const domain=[['check_in','>=',toU(start)],['check_in','<=',toU(end)]];
+    if(S.empId) domain.push(['employee_id','=',S.empId]);
+    const recs=await orm('hr.attendance','search_read',[domain],
+      {fields:['employee_id','check_in','check_out','worked_hours','overtime_status'],
+       order:'check_in asc',limit:2000});
+    S.calRecs=recs||[];
+    renderCal();
+  }catch(e){toast('\u8f09\u5165\u5931\u6557','er');}
+}
+function chgCalMonth(delta){
+  if(delta===0){S.calYear=new Date().getFullYear();S.calMonth=new Date().getMonth();}
+  else{
+    S.calMonth+=delta;
+    if(S.calMonth<0){S.calMonth=11;S.calYear--;}
+    if(S.calMonth>11){S.calMonth=0;S.calYear++;}
+  }
+  loadCalRecs();
+}
+function renderCal(){
+  const wrap=document.getElementById('cal-wrap');
+  if(!wrap) return;
+  const year=S.calYear,month=S.calMonth;
+  const firstDay=new Date(year,month,1);
+  const lastDay=new Date(year,month+1,0);
+  const todayKey=ymd(new Date());
+  const lbl=document.getElementById('cal-lbl');
+  if(lbl) lbl.textContent=year+' \u5e74 '+(month+1)+' \u6708';
+  // group by date
+  const byDate={};
+  S.calRecs.forEach(r=>{
+    const d=frU(r.check_in);if(!d)return;
+    const k=ymd(d);if(!byDate[k])byDate[k]=[];byDate[k].push(r);
+  });
+  const ct=document.getElementById('cal-ct');
+  if(ct) ct.textContent=S.calRecs.length+' \u7b46\u8a18\u9304';
+  const dn=['\u65e5','\u4e00','\u4e8c','\u4e09','\u56db','\u4e94','\u516d'];
+  let h='<div class="cal-grid">';
+  dn.forEach(d=>h+=`<div class="cal-dh">${d}</div>`);
+  // start padding
+  const pad=firstDay.getDay();
+  for(let i=0;i<pad;i++){
+    const d=new Date(year,month,1-pad+i);
+    h+=`<div class="cal-day cal-other"><span class="cal-dn">${d.getDate()}</span></div>`;
+  }
+  // days
+  for(let day=1;day<=lastDay.getDate();day++){
+    const d=new Date(year,month,day);
+    const k=ymd(d),dow=d.getDay(),isToday=k===todayKey,isWkend=dow===0||dow===6;
+    let cls='cal-day';
+    if(isToday)cls+=' cal-today';else if(isWkend)cls+=' cal-wkend';
+    h+=`<div class="${cls}"><span class="cal-dn${isToday?' cal-dn-td':''}">${day}</span>`;
+    (byDate[k]||[]).forEach(r=>{
+      const ci=frU(r.check_in),co=frU(r.check_out),hh=r.worked_hours||0,act=!r.check_out;
+      const ccx=cardCls(hh,act);const cc='att-card'+(ccx?' '+ccx:'');
+      const enm=Array.isArray(r.employee_id)?r.employee_id[1]:'';
+      h+=`<div class="${cc}">`;
+      if(!S.empId) h+=`<div class="ac-emp">${esc(enm)}</div>`;
+      h+=`<div class="ac-row"><i class="fa fa-arrow-up" style="font-size:.55rem;color:var(--ok)"></i>${ft(ci)}&nbsp;<i class="fa fa-arrow-down" style="font-size:.55rem;color:var(--err)"></i>${co?ft(co):'—'}</div>`;
+      h+=`<div class="ac-hrs">${act?'<span style="color:var(--ok)">在班中</span>':fh(netH(hh))}</div>`;
+      h+=`</div>`;
+    });
+    h+=`</div>`;
+  }
+  // end padding
+  const ep=6-lastDay.getDay();
+  for(let i=1;i<=ep;i++) h+=`<div class="cal-day cal-other"><span class="cal-dn">${i}</span></div>`;
+  h+='</div>';
+  wrap.innerHTML=h;
 }
 
 // Records
@@ -967,17 +1379,18 @@ function renderRecs(){
     const ci=frU(r.check_in),co=frU(r.check_out),act=!r.check_out;
     const h=r.worked_hours||0;
     const anm=act&&(Date.now()-ci.getTime())>14*3600000;
-    const dc=act?'dv-live':h>10?'dv-hot':h>8?'dv-ot':'';
+    const dc=dvCls(h,act);
     const ot=r.overtime_status==='pending'?'<span class="badge b-otp">待審</span>'
       :r.overtime_status==='approved'?'<span class="badge b-ota">已批</span>'
       :r.overtime_status==='refused'?'<span class="badge b-otr">拒絕</span>':'—';
     return`<tr class="${act?'r-on':''} ${S.sel.has(r.id)?'r-sel':''} ${anm?'r-anm':''}">
       <td><input type="checkbox" ${S.sel.has(r.id)?'checked':''} onchange="togSel(${r.id},this.checked)"/></td>
-      <td><div class="ec"><img class="ea" src="/web/image/hr.employee/${eid}/image_128" alt="" onerror="this.src='/web/static/img/placeholder.png'"/>
+      <td style="${S.empId?'display:none':''}"><div class="ec"><img class="ea" src="/web/image/hr.employee/${eid}/image_128" alt="" onerror="this.src='/web/static/img/placeholder.png'"/>
         <div><div class="en">${esc(enm)}</div><div class="edp" id="edp-${eid}">—</div></div></div></td>
       <td><span class="tv tv-ci">${fdt(ci)}</span></td>
       <td><span class="tv">${co?fdt(co):'—'}</span></td>
-      <td><span class="dv ${dc}" ${act?`data-ci="${r.check_in}"`:''}>${act?lv(r.check_in):fh(h)}</span>
+      <td><span class="dv ${dc}" ${act?`data-ci="${r.check_in}"`:''}>${act?lv(r.check_in):fh(netH(h))}</span>
+        ${!act&&h>=8?'<span style="font-size:.6rem;color:var(--tx3);margin-left:.2rem">(含午休'+fh(h)+')</span>':''}
         ${anm?'<span class="badge b-anm" style="margin-left:.3rem">異常</span>':''}</td>
       <td>${ot}</td>
       <td><span class="badge ${act?'b-on':'b-off'}">${act?'在班':'完成'}</span></td>
@@ -1012,8 +1425,8 @@ async function loadStats(){
 
     const[mRecs,ec]=await Promise.all([
       orm('hr.attendance','search_read',[[['check_in','>=',toU(mStart)],['check_in','<=',toU(e)]]],
-        {fields:['employee_id','worked_hours','check_out','overtime_status'],limit:5000}),
-      orm('hr.employee','search_count',[[['active','=',true]]],{})
+        {fields:['employee_id','check_in','worked_hours','check_out','overtime_status'],limit:5000}),
+      orm('hr.employee','search_count',[[['active','=',true],['department_id','!=',false]]],{})
     ]);
 
     const done=(mRecs||[]).filter(r=>r.check_out);
@@ -1122,7 +1535,7 @@ async function loadStats(){
     }
 
     // Dept att stat
-    const empDeptMap=await orm('hr.employee','search_read',[[['active','=',true]]],{fields:['id','department_id'],limit:1000});
+    const empDeptMap=await orm('hr.employee','search_read',[[['active','=',true]]],{fields:['id','name','department_id'],limit:1000});
     const dd={};
     (empDeptMap||[]).forEach(e=>{
       const did=Array.isArray(e.department_id)?e.department_id[0]:null;
@@ -1165,7 +1578,58 @@ async function loadStats(){
         }
       });
     }
+    // 本月出勤統計表（使用全域 HOLIDAYS_TW 和 MAKEUP_WORK_TW）
+    const mEndDay = new Date(n.getFullYear(), n.getMonth()+1, 0);
+    let reqWorkdays = 0;
+    for(let d2=new Date(mStart); d2<=mEndDay; d2.setDate(d2.getDate()+1)){
+      const dow=d2.getDay(), key=d2.toISOString().slice(0,10);
+      if(HOLIDAYS_TW.has(key)) continue;
+      if(MAKEUP_WORK_TW.has(key) || (dow!==0 && dow!==6)) reqWorkdays++;
+    }
+    const empAttMap = {};
+    done.forEach(r=>{
+      const eid2=Array.isArray(r.employee_id)?r.employee_id[0]:r.employee_id;
+      if(!empAttMap[eid2]) empAttMap[eid2]=new Set();
+      const dk=r.check_in&&r.check_in.substring(0,10);
+      if(dk) empAttMap[eid2].add(dk);
+    });
+    S.attStatRows = (empDeptMap||[]).map(e=>{
+      const worked=empAttMap[e.id]?.size||0;
+      const dept=Array.isArray(e.department_id)?e.department_id[1]:'\u672a\u5206\u90e8';
+      const deptId=Array.isArray(e.department_id)?String(e.department_id[0]):'';
+      return{nm:e.name,dept,deptId,req:reqWorkdays,worked,absent:Math.max(0,reqWorkdays-worked)};
+    }).sort((a,b)=>b.absent-a.absent||a.nm.localeCompare(b.nm));
+    const deptsSeen=new Map();
+    S.attStatRows.forEach(r=>{if(r.deptId&&!deptsSeen.has(r.deptId))deptsSeen.set(r.deptId,r.dept);});
+    const pills=document.getElementById('att-stat-pills');
+    if(pills){
+      pills.innerHTML='<button class="pill on" data-dept="" onclick="filterAttStat(this,\'\')">全部</button>'
+        +[...deptsSeen.entries()].map(([id,nm])=>
+          `<button class="pill" data-dept="${id}" onclick="filterAttStat(this,'${id}')">${esc(nm)}</button>`
+        ).join('');
+    }
+    renderAttStat('');
+    const reqEl=document.getElementById('att-stat-req');
+    if(reqEl) reqEl.textContent=reqWorkdays+' \u5929';
   }catch(e){console.error('stats',e);}
+}
+function renderAttStat(deptId){
+  const rows=deptId?(S.attStatRows||[]).filter(r=>r.deptId===deptId):(S.attStatRows||[]);
+  const body=document.getElementById('att-stat-body');
+  if(!body)return;
+  if(!rows.length){body.innerHTML='<tr class="tr-mt"><td colspan="5">\u7121\u8cc7\u6599</td></tr>';return;}
+  body.innerHTML=rows.map(r=>`<tr>
+    <td class="emp-name">${esc(r.nm)}</td>
+    <td class="dept-name">${esc(r.dept)}</td>
+    <td class="num">${r.req}</td>
+    <td class="num" style="color:var(--ok);font-weight:600">${r.worked}</td>
+    <td class="num" style="color:${r.absent>0?'var(--err)':'var(--tx3)'};font-weight:${r.absent>0?700:400}">${r.absent}</td>
+  </tr>`).join('');
+}
+function filterAttStat(btn,deptId){
+  document.querySelectorAll('#att-stat-pills .pill').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderAttStat(deptId);
 }
 
 function drawTrend(data){
@@ -1273,17 +1737,22 @@ function liveRef(){
 }
 
 // View switch
-const VIEW_TITLES={'d':'今日概覽','w':'週報表','r':'出勤記錄','s':'統計分析','a':'出勤警示'};
+const VIEW_TITLES={'d':'\u4eca\u65e5\u6982\u89bd','w':'\u9031\u5831\u8868','r':'\u51fa\u52e4\u8a18\u9304','m':'\u4e3b\u7ba1\u8abf\u6574','s':'\u7d71\u8a08\u5206\u6790','a':'\u51fa\u52e4\u8b66\u793a'};
 function gv(v){
   if(S.view===v)return;
+  if(v==='m'&&!S.isAdmin)return;  // 主管調整：非管理員禁止進入
   S.view=v;
-  ['d','w','r','s','a'].forEach(k=>{
+  ['d','w','r','m','s','a'].forEach(k=>{
     document.getElementById(`v${k}`).classList.toggle('hid',k!==v);
     document.getElementById(`nav-${k}`).classList.toggle('on',k===v);
   });
   set('tb-t',VIEW_TITLES[v]||'');
   if(v==='w'&&!document.querySelector('.week-table tbody'))loadWeekly();
-  if(v==='r'&&!S.recs.length)loadRecs();
+  if(v==='r'){if(!S.empList.length)loadEmpList();else loadRecs();}
+  if(v==='m'){
+    if(!S.adjEmpList.length)loadAdjEmpList();
+    else if(S.adjEmpId)loadAdjCal(); // 每次切回此頁都刷新，確保 fill_attendance 等外部操作即時反映
+  }
   if(v==='s'&&!document.getElementById('stat-kpi').innerHTML)loadStats();
 }
 
@@ -1348,6 +1817,249 @@ async function delR(id){
   try{await orm('hr.attendance','unlink',[[id]],{});toast('已刪除','ok');
     await Promise.all([loadKPI(),loadDuty(),loadToday()]);if(S.view==='r')loadRecs();}
   catch(e){toast('刪除失敗','er');}
+}
+
+// ─── 主管調整 ──────────────────────────────────────────────
+async function loadAdjEmpList(){
+  try{
+    const emps=await orm('hr.employee','search_read',[[['active','=',true]]],
+      {fields:['id','name','department_id'],order:'department_id,name asc',limit:500});
+    S.adjEmpList=emps||[];
+    const depts=new Map();
+    S.adjEmpList.forEach(e=>{if(Array.isArray(e.department_id))depts.set(e.department_id[0],e.department_id[1]);});
+    const sel=document.getElementById('adj-dept');
+    if(sel){
+      sel.innerHTML='<option value="">\u5168\u90e8\u90e8\u9580</option>'
+        +[...depts.entries()].map(([id,nm])=>`<option value="${id}">${esc(nm)}</option>`).join('');
+      sel.onchange=renderAdjEmpList;
+    }
+    const srch=document.getElementById('adj-srch');
+    if(srch) srch.oninput=renderAdjEmpList;
+    renderAdjEmpList();
+  }catch(e){console.error('adjEmpList',e);}
+}
+function renderAdjEmpList(){
+  const q=(document.getElementById('adj-srch')?.value||'').toLowerCase();
+  const d=document.getElementById('adj-dept')?.value||'';
+  const list=document.getElementById('adj-emp-list');
+  if(!list)return;
+  const rows=S.adjEmpList.filter(e=>{
+    if(d&&(!Array.isArray(e.department_id)||String(e.department_id[0])!==d))return false;
+    if(q&&!e.name.toLowerCase().includes(q))return false;
+    return true;
+  });
+  if(!rows.length){list.innerHTML='<div style="padding:.8rem;font-size:.75rem;color:var(--tx3);text-align:center">\u7121\u7b26\u5408\u54e1\u5de5</div>';return;}
+  list.innerHTML=rows.map(e=>`<div class="emp-item${S.adjEmpId===e.id?' selected':''}" data-aeid="${e.id}" data-aenm="${esc(e.name)}"
+    style="display:flex;align-items:center;gap:.55rem;padding:.45rem .7rem;cursor:pointer;border-bottom:1px solid var(--bd);font-size:.78rem;${S.adjEmpId===e.id?'background:var(--ac-l);color:var(--ac-d);font-weight:600':'color:var(--tx)'}">
+    <img src="/web/image/hr.employee/${e.id}/image_128" style="width:26px;height:26px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.5px solid var(--bd)" onerror="this.style.display='none'"/>
+    <div style="overflow:hidden">
+      <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(e.name)}</div>
+      <div style="font-size:.65rem;color:var(--tx3)">${esc(Array.isArray(e.department_id)?e.department_id[1]:'')}</div>
+    </div>
+  </div>`).join('');
+  list.onclick=function(ev){
+    const item=ev.target.closest('[data-aeid]');
+    if(!item)return;
+    selAdjEmp(parseInt(item.dataset.aeid),item.dataset.aenm);
+  };
+}
+function selAdjEmp(id,nm){
+  S.adjEmpId=id;S.adjEmpNm=nm;
+  renderAdjEmpList();
+  const hd=document.getElementById('adj-emp-nm');if(hd)hd.textContent=nm;
+  loadAdjCal();
+}
+function chgAdjMonth(delta){
+  if(delta===0){S.adjYear=new Date().getFullYear();S.adjMonth=new Date().getMonth();}
+  else{
+    S.adjMonth+=delta;
+    if(S.adjMonth<0){S.adjMonth=11;S.adjYear--;}
+    if(S.adjMonth>11){S.adjMonth=0;S.adjYear++;}
+  }
+  if(S.adjEmpId)loadAdjCal();
+}
+async function loadAdjCal(){
+  if(!S.adjEmpId)return;
+  const wrap=document.getElementById('adj-cal-wrap');
+  if(!wrap)return;
+  wrap.innerHTML='<div style="text-align:center;padding:3rem;color:var(--tx3)"><span class="spin"></span></div>';
+  const lbl=document.getElementById('adj-cal-lbl');
+  if(lbl)lbl.textContent=`${S.adjYear} \u5e74 ${S.adjMonth+1} \u6708`;
+  try{
+    const start=new Date(S.adjYear,S.adjMonth,1);
+    const end=new Date(S.adjYear,S.adjMonth+1,0,23,59,59);
+    const [attRecs,leaveRecs]=await Promise.all([
+      orm('hr.attendance','search_read',[[
+        ['employee_id','=',S.adjEmpId],
+        ['check_in','>=',toU(start)],['check_in','<=',toU(end)]
+      ]],{fields:['id','check_in','check_out','worked_hours'],order:'check_in asc',limit:500}),
+      (async()=>{try{return await orm('hr.leave','search_read',[[
+        ['employee_id','=',S.adjEmpId],
+        ['date_from','<=',toU(end)],['date_to','>=',toU(start)],['state','=','validate']
+      ]],{fields:['date_from','date_to','holiday_status_id'],limit:100});}catch(e){return[];}})()
+    ]);
+    S.adjRecs=attRecs||[];S.adjLeaves=leaveRecs||[];
+    // build wkAttMap for this emp so wk-mov modal works
+    const am={};
+    S.adjRecs.forEach(r=>{
+      const d=ymd(frU(r.check_in));
+      if(!am[d])am[d]={h:0,n:0,recs:[]};
+      am[d].h+=(r.worked_hours||0);am[d].n++;
+      am[d].recs.push({id:r.id,check_in:r.check_in,check_out:r.check_out});
+    });
+    S.wkAttMap[S.adjEmpId]=am;
+    renderAdjCal();
+  }catch(e){console.error('adjCal',e);wrap.innerHTML='<div style="padding:2rem;color:var(--err)">\u8f09\u5165\u5931\u6557</div>';}
+}
+function renderAdjCal(){
+  const wrap=document.getElementById('adj-cal-wrap');if(!wrap)return;
+  const year=S.adjYear,month=S.adjMonth;
+  const firstDay=new Date(year,month,1),lastDay=new Date(year,month+1,0);
+  const todayKey=ymd(new Date());
+  // group att by date
+  const byDate={};
+  S.adjRecs.forEach(r=>{const d=frU(r.check_in);if(!d)return;const k=ymd(d);if(!byDate[k])byDate[k]=[];byDate[k].push(r);});
+  // build leave set
+  const lvDays={};
+  S.adjLeaves.forEach(r=>{
+    const nm=Array.isArray(r.holiday_status_id)?r.holiday_status_id[1]:'\u8acb\u5047';
+    const df=frU(r.date_from),dt=frU(r.date_to);if(!df||!dt)return;
+    let cur=new Date(df.getFullYear(),df.getMonth(),df.getDate());
+    const en=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());
+    while(cur<=en){lvDays[ymd(cur)]=nm;cur=new Date(cur.getTime()+86400000);}
+  });
+  const dn=['\u65e5','\u4e00','\u4e8c','\u4e09','\u56db','\u4e94','\u516d'];
+  let h='<div class="cal-grid">';
+  dn.forEach(d=>h+=`<div class="cal-dh">${d}</div>`);
+  const pad=firstDay.getDay();
+  for(let i=0;i<pad;i++){const d=new Date(year,month,1-pad+i);h+=`<div class="cal-day cal-other"><span class="cal-dn">${d.getDate()}</span></div>`;}
+  for(let day=1;day<=lastDay.getDate();day++){
+    const d=new Date(year,month,day),k=ymd(d),dow=d.getDay();
+    const isToday=k===todayKey,isWkend=(dow===0||dow===6)&&!MAKEUP_WORK_TW.has(k),isHol=HOLIDAYS_TW.has(k);
+    let cls='cal-day adj-day';
+    if(isToday)cls+=' cal-today';else if(isWkend||isHol)cls+=' cal-wkend';
+    if(isHol)cls+=' cal-holiday';
+    h+=`<div class="${cls}" data-adjdate="${k}">`;
+    h+=`<span class="cal-dn${isToday?' cal-dn-td':''}">${day}</span>`;
+    if(isHol)h+=`<div class="adj-hol-tag">\u570b\u5b9a\u5047\u65e5</div>`;
+    if(lvDays[k])h+=`<div class="adj-lv-tag">${esc(lvDays[k])}</div>`;
+    (byDate[k]||[]).forEach(r=>{
+      const ci=frU(r.check_in),co=frU(r.check_out),hh=r.worked_hours||0,act=!r.check_out;
+      const ccx2=cardCls(hh,act);const cc='att-card'+(ccx2?' '+ccx2:'');
+      h+=`<div class="${cc}">`;
+      h+=`<div class="ac-row"><i class="fa fa-arrow-up" style="font-size:.55rem;color:var(--ok)"></i>${ft(ci)}&nbsp;<i class="fa fa-arrow-down" style="font-size:.55rem;color:var(--err)"></i>${co?ft(co):'\u2014'}</div>`;
+      h+=`<div class="ac-hrs">${act?'<span style="color:var(--ok)">\u5728\u73ed\u4e2d</span>':fh(netH(hh))}</div>`;
+      h+=`</div>`;
+    });
+    if(!byDate[k]||!byDate[k].length)h+=`<div class="adj-add-hint"><i class="fa fa-plus-circle"></i></div>`;
+    h+=`</div>`;
+  }
+  const ep=6-lastDay.getDay();
+  for(let i=1;i<=ep;i++)h+=`<div class="cal-day cal-other"><span class="cal-dn">${i}</span></div>`;
+  h+='</div>';
+  wrap.innerHTML=h;
+  // click delegation
+  wrap.onclick=function(ev){
+    const cell=ev.target.closest('[data-adjdate]');
+    if(!cell||!S.adjEmpId)return;
+    openWkEdit(S.adjEmpId,S.adjEmpNm,cell.dataset.adjdate);
+  };
+}
+// ─────────────────────────────────────────────────────────────
+
+// Weekly edit modal
+async function openWkEdit(eid,ename,date){
+  S.wkCtx={eid,ename,date};
+  document.getElementById('wk-mtit').textContent=`${ename} \u2014 ${date}`;
+  hideWkForm();
+  // 每次開 modal 前從 DB 重查該日出勤，確保顯示最新資料（不依賴 cache）
+  try{
+    const s=toU(new Date(date+'T00:00:00')),e=toU(new Date(date+'T23:59:59'));
+    const fresh=await orm('hr.attendance','search_read',[[
+      ['employee_id','=',eid],['check_in','>=',s],['check_in','<=',e]
+    ]],{fields:['id','check_in','check_out','worked_hours'],order:'check_in asc',limit:50});
+    if(!S.wkAttMap[eid])S.wkAttMap[eid]={};
+    S.wkAttMap[eid][date]={
+      h:(fresh||[]).reduce((a,r)=>a+(r.worked_hours||0),0),
+      n:(fresh||[]).length,
+      recs:(fresh||[]).map(r=>({id:r.id,check_in:r.check_in,check_out:r.check_out}))
+    };
+  }catch(e){console.warn('openWkEdit refresh',e);}
+  renderWkRecList();
+  document.getElementById('wk-mov').classList.add('open');
+}
+function renderWkRecList(){
+  const ctx=S.wkCtx;if(!ctx)return;
+  const dayRecs=(S.wkAttMap[ctx.eid]&&S.wkAttMap[ctx.eid][ctx.date]&&S.wkAttMap[ctx.eid][ctx.date].recs)||[];
+  const list=document.getElementById('wk-rec-list');
+  if(!dayRecs.length){
+    list.innerHTML='<div style="font-size:.78rem;color:var(--tx3);text-align:center;padding:.4rem 0">\u7121\u51fa\u52e4\u8a18\u9304</div>';
+    return;
+  }
+  list.innerHTML='<div style="font-size:.72rem;font-weight:600;color:var(--tx3);margin-bottom:.35rem">\u73fe\u6709\u8a18\u9304\uff08'+dayRecs.length+' \u7b46\uff09</div>'
+    +dayRecs.map(r=>{
+      const ci=frU(r.check_in),co=frU(r.check_out);
+      return`<div style="display:flex;align-items:center;gap:.5rem;padding:.32rem .55rem;border:1px solid var(--bd);border-radius:var(--r-s);margin-bottom:.35rem;font-size:.8rem">
+        <span style="flex:1"><i class="fa fa-arrow-up" style="color:var(--ok);font-size:.58rem"></i> ${ft(ci)}&nbsp;&nbsp;<i class="fa fa-arrow-down" style="color:var(--err);font-size:.58rem"></i> ${co?ft(co):'\u2014'}</span>
+        <button class="rbtn ed" onclick="wkEditRec(${r.id})" title="\u7de8\u8f2f"><i class="fa fa-pen"></i></button>
+        <button class="rbtn dl" onclick="delWkRec(${r.id})" title="\u522a\u9664"><i class="fa fa-trash"></i></button>
+      </div>`;
+    }).join('');
+}
+function closeWkM(){document.getElementById('wk-mov').classList.remove('open');S.wkCtx=null;}
+function hideWkForm(){
+  document.getElementById('wk-form').style.display='none';
+  document.getElementById('wk-fid').value='';
+  document.getElementById('wk-fci').value='';
+  document.getElementById('wk-fco').value='';
+}
+function wkNewRec(){
+  const ctx=S.wkCtx;if(!ctx)return;
+  document.getElementById('wk-fid').value='';
+  document.getElementById('wk-fci').value=`${ctx.date}T09:00`;
+  document.getElementById('wk-fco').value=`${ctx.date}T18:00`;
+  document.getElementById('wk-form-lbl').textContent='\u65b0\u589e\u8a18\u9304';
+  document.getElementById('wk-form').style.display='block';
+}
+function wkEditRec(id){
+  const ctx=S.wkCtx;if(!ctx)return;
+  const dayRecs=(S.wkAttMap[ctx.eid]&&S.wkAttMap[ctx.eid][ctx.date]&&S.wkAttMap[ctx.eid][ctx.date].recs)||[];
+  const r=dayRecs.find(r=>r.id===id);if(!r)return;
+  const pad=n=>String(n).padStart(2,'0');
+  const li=d=>d?`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`:'' ;
+  document.getElementById('wk-fid').value=id;
+  document.getElementById('wk-fci').value=li(frU(r.check_in));
+  document.getElementById('wk-fco').value=li(frU(r.check_out));
+  document.getElementById('wk-form-lbl').textContent='\u4fee\u6539\u8a18\u9304';
+  document.getElementById('wk-form').style.display='block';
+}
+async function saveWkRec(){
+  const ctx=S.wkCtx;if(!ctx)return;
+  const id=parseInt(document.getElementById('wk-fid').value)||0;
+  const ci=document.getElementById('wk-fci').value;
+  const co=document.getElementById('wk-fco').value;
+  if(!ci){toast('\u8acb\u8f38\u5165\u4e0a\u73ed\u6642\u9593','er');return;}
+  try{
+    if(id){
+      await orm('hr.attendance','write',[[id],{check_in:toU(new Date(ci)),check_out:co?toU(new Date(co)):false}],{});
+      toast('\u5df2\u66f4\u65b0','ok');
+    }else{
+      await orm('hr.attendance','create',[{employee_id:ctx.eid,check_in:toU(new Date(ci)),check_out:co?toU(new Date(co)):false}],{});
+      toast('\u5df2\u65b0\u589e','ok');
+    }
+    hideWkForm();
+    if(S.view==='m')await loadAdjCal();else await loadWeekly();
+    renderWkRecList();
+  }catch(e){toast('\u5132\u5b58\u5931\u6557: '+(e.data&&e.data.message||'\u932f\u8aa4'),'er');}
+}
+async function delWkRec(id){
+  if(!confirm('\u78ba\u5b9a\u522a\u9664\u6b64\u51fa\u52e4\u8a18\u9304\uff1f'))return;
+  try{
+    await orm('hr.attendance','unlink',[[id]],{});
+    toast('\u5df2\u522a\u9664','ok');
+    if(S.view==='m')await loadAdjCal();else await loadWeekly();
+    renderWkRecList();
+  }catch(e){toast('\u522a\u9664\u5931\u6557','er');}
 }
 
 // Export

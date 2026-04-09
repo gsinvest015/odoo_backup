@@ -88,7 +88,7 @@ button{cursor:pointer}
 .fsl:focus{border-color:var(--ac)}
 
 /* Content area — more breathing room */
-.content{flex:1;overflow-y:auto;padding:1.8rem 2.2rem;display:flex;flex-direction:column;gap:1.8rem}
+.content{flex:1;overflow-y:hidden;padding:1.8rem 2.2rem;display:flex;flex-direction:column;gap:1.8rem;min-height:0}
 .content::-webkit-scrollbar{width:4px}
 .content::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px}
 
@@ -113,14 +113,14 @@ button{cursor:pointer}
 .kpi-d{font-size:.74rem;color:var(--tx3);margin-top:.35rem}
 
 /* Table card */
-.tcard{background:var(--srf);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.tcard{background:var(--srf);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;min-height:0;flex:1}
 .tcard-hd{display:flex;align-items:center;gap:.5rem;padding:1rem 1.4rem;
   border-bottom:1px solid var(--bd);background:var(--srf2)}
 .tcard-t{font-size:.82rem;font-weight:700;color:var(--tx2)}
 
 /* Table */
-.twrap{overflow-x:auto}
-.twrap::-webkit-scrollbar{height:4px}
+.twrap{overflow-x:auto;overflow-y:auto;flex:1;min-height:0}
+.twrap::-webkit-scrollbar{width:4px;height:4px}
 .twrap::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px}
 table.mt{width:100%;border-collapse:collapse}
 .mt thead th{background:var(--srf2);padding:.75rem 1rem;text-align:left;font-size:.67rem;
@@ -223,13 +223,13 @@ table.mt{width:100%;border-collapse:collapse}
     <div class="sb-brand">
       <div class="sb-brand-ic"><i class="fa fa-file-invoice-dollar"></i></div>
       <div>
-        <div class="sb-brand-n">薪資彙總</div>
-        <div class="sb-brand-s">PAYROLL SUMMARY</div>
+        <div class="sb-brand-n" id="sb-brand-title">薪資彙總</div>
+        <div class="sb-brand-s">PAYROLL</div>
       </div>
     </div>
     <nav class="sb-nav">
       <div class="sb-grp">功能選單</div>
-      <a class="sb-i on" href="#"><i class="fa fa-calculator"></i> 薪資彙總表</a>
+      <a class="sb-i on" href="#"><i class="fa fa-calculator"></i> <span id="sb-nav-title">薪資彙總表</span></a>
       <a class="sb-i" href="attendance_mgmt.html"><i class="fa fa-clock"></i> 考勤管理</a>
     </nav>
     <div class="sb-foot">
@@ -249,18 +249,18 @@ table.mt{width:100%;border-collapse:collapse}
   <div class="main">
     <!-- Top bar -->
     <header class="topbar">
-      <div class="tb-title"><i class="fa fa-file-invoice-dollar" style="color:var(--ac);margin-right:.3rem"></i>薪資彙總表</div>
+      <div class="tb-title"><i class="fa fa-file-invoice-dollar" style="color:var(--ac);margin-right:.3rem"></i><span id="page-title">薪資彙總表</span></div>
       <div class="sp"></div>
       <div class="month-nav">
         <button class="mnb" onclick="chgMonth(-1)"><i class="fa fa-chevron-left"></i></button>
         <span class="month-lbl" id="month-lbl">2026-03</span>
         <button class="mnb" onclick="chgMonth(1)"><i class="fa fa-chevron-right"></i></button>
       </div>
-      <select class="fsl" id="dept-filter" onchange="applyFilter()">
+      <select class="fsl mgr-only" id="dept-filter" onchange="applyFilter()">
         <option value="">全部部門</option>
       </select>
-      <button class="btn btn-gh btn-sm" onclick="doExportCSV()"><i class="fa fa-file-csv"></i> 匯出CSV</button>
-      <button class="btn btn-gh btn-sm" onclick="doPrint()"><i class="fa fa-print"></i> 列印</button>
+      <button class="btn btn-gh btn-sm mgr-only" onclick="doExportCSV()"><i class="fa fa-file-csv"></i> 匯出CSV</button>
+      <button class="btn btn-gh btn-sm mgr-only" onclick="doPrint()"><i class="fa fa-print"></i> 列印</button>
       <a class="btn btn-pr btn-sm" href="/odoo/attendance"><i class="fa fa-arrow-left"></i> 返回Odoo</a>
     </header>
 
@@ -269,7 +269,12 @@ table.mt{width:100%;border-collapse:collapse}
       <!-- Warning banner (hidden by default) -->
       <div class="warn-banner hid" id="hourly-warn">
         <i class="fa fa-triangle-exclamation"></i>
-        <span>偵測到 hr_hourly_cost 模組未安裝或部分員工未設定時薪（hourly_cost），薪資計算可能不完整。</span>
+        <span>部分員工未設定月薪（wage），請至員工設定中填寫合約月薪，否則計算結果將不正確。</span>
+      </div>
+      <!-- Month in-progress banner -->
+      <div class="warn-banner hid" id="month-progress" style="background:var(--info-l);border-color:rgba(37,99,235,.3);color:var(--info)">
+        <i class="fa fa-clock"></i>
+        <span id="month-progress-text">本月進行中，薪資按已過日曆天比例計算，尚未到的工作日不計入。</span>
       </div>
 
       <!-- KPI -->
@@ -300,11 +305,11 @@ table.mt{width:100%;border-collapse:collapse}
         </div>
         <div class="kpi er">
           <div class="kpi-hd">
-            <div class="kpi-lbl">總應發薪資</div>
+            <div class="kpi-lbl">總實發薪資</div>
             <div class="kpi-ic"><i class="fa fa-dollar-sign"></i></div>
           </div>
           <div class="kpi-v" id="kpi-pay">$0</div>
-          <div class="kpi-d">本月應發金額合計</div>
+          <div class="kpi-d" id="kpi-pay-sub">稅前 $0 ｜ 雇主成本 $0</div>
         </div>
       </div>
 
@@ -314,7 +319,11 @@ table.mt{width:100%;border-collapse:collapse}
           <i class="fa fa-table" style="color:var(--ac)"></i>
           <span class="tcard-t">薪資明細</span>
           <span class="sp"></span>
-          <span class="tcard-t" id="tbl-count" style="font-weight:400;color:var(--tx3);font-size:.72rem"></span>
+          <label style="display:flex;align-items:center;gap:.35rem;cursor:pointer;font-size:.76rem;font-weight:600;color:var(--tx2);white-space:nowrap;user-select:none">
+            <input type="checkbox" id="ot-toggle" checked onchange="toggleOT(this.checked)" style="accent-color:var(--ac);width:14px;height:14px;cursor:pointer;flex-shrink:0"/>
+            加上加班費
+          </label>
+          <span class="tcard-t" id="tbl-count" style="font-weight:400;color:var(--tx3);font-size:.72rem;margin-left:.75rem"></span>
         </div>
         <div class="twrap">
           <table class="mt" id="payroll-table">
@@ -322,32 +331,36 @@ table.mt{width:100%;border-collapse:collapse}
               <tr>
                 <th class="srt" data-f="name" onclick="doSort('name')">員工 <span class="si2">▲</span></th>
                 <th class="srt" data-f="dept" onclick="doSort('dept')">部門 <span class="si2">▲</span></th>
-                <th class="srt num" data-f="rate" onclick="doSort('rate')">時薪 <span class="si2">▲</span></th>
-                <th class="srt num" data-f="normalH" onclick="doSort('normalH')">正常工時 <span class="si2">▲</span></th>
-                <th class="srt num" data-f="weekdayOT" onclick="doSort('weekdayOT')">平日加班(h) <span class="si2">▲</span></th>
-                <th class="srt num" data-f="restdayOT" onclick="doSort('restdayOT')">休息日加班(h) <span class="si2">▲</span></th>
+                <th class="srt num" data-f="wage" onclick="doSort('wage')">月薪 <span class="si2">▲</span></th>
+                <th class="srt num" data-f="normalH" onclick="doSort('normalH')">出勤天/時 <span class="si2">▲</span></th>
+                <th class="srt num" data-f="weekdayOT" onclick="doSort('weekdayOT')">加班時數 <span class="si2">▲</span></th>
                 <th class="srt num" data-f="otPay" onclick="doSort('otPay')">加班費 <span class="si2">▲</span></th>
-                <th class="srt num" data-f="leaveDays" onclick="doSort('leaveDays')">請假天數 <span class="si2">▲</span></th>
-                <th class="srt num" data-f="leaveDeduct" onclick="doSort('leaveDeduct')">請假扣款 <span class="si2">▲</span></th>
-                <th class="srt num" data-f="compOffset" onclick="doSort('compOffset')">調休抵銷 <span class="si2">▲</span></th>
+                <th class="srt num" data-f="unpaidDays" onclick="doSort('unpaidDays')">不給薪缺勤 <span class="si2">▲</span></th>
+                <th class="srt num" data-f="halfpayDays" onclick="doSort('halfpayDays')">半薪缺勤 <span class="si2">▲</span></th>
+                <th class="srt num" data-f="paidDays" onclick="doSort('paidDays')">給薪缺勤 <span class="si2">▲</span></th>
+                <th class="srt num" data-f="compOffset" onclick="doSort('compOffset')">補班抵銷 <span class="si2">▲</span></th>
                 <th class="srt num" data-f="totalPay" onclick="doSort('totalPay')">應發薪資 <span class="si2">▲</span></th>
+                <th class="srt num" data-f="legalDeduct" onclick="doSort('legalDeduct')">勞健保 <span class="si2">▲</span></th>
+                <th class="srt num" data-f="netPay" onclick="doSort('netPay')">實發薪資 <span class="si2">▲</span></th>
               </tr>
             </thead>
             <tbody id="payroll-body">
-              <tr class="empty-row"><td colspan="11"><i class="fa fa-inbox"></i>載入中…</td></tr>
+              <tr class="empty-row"><td colspan="13"><i class="fa fa-inbox"></i>載入中…</td></tr>
             </tbody>
             <tfoot id="payroll-foot" class="hid">
               <tr>
                 <td colspan="2" style="font-weight:800">合計</td>
                 <td class="num">—</td>
                 <td class="num" id="ft-normalH"></td>
-                <td class="num" id="ft-weekdayOT"></td>
-                <td class="num" id="ft-restdayOT"></td>
+                <td class="num" id="ft-otH"></td>
                 <td class="num" id="ft-otPay"></td>
-                <td class="num" id="ft-leaveDays"></td>
-                <td class="num" id="ft-leaveDeduct"></td>
+                <td class="num" id="ft-unpaid"></td>
+                <td class="num" id="ft-halfpay"></td>
+                <td class="num" id="ft-paid"></td>
                 <td class="num" id="ft-compOffset"></td>
                 <td class="num" id="ft-totalPay"></td>
+                <td class="num" id="ft-legalDeduct"></td>
+                <td class="num" id="ft-netPay"></td>
               </tr>
             </tfoot>
           </table>
@@ -369,7 +382,10 @@ const STATE = {
   payroll: [],
   filter: { dept: '' },
   sort: { field: 'name', dir: 'asc' },
-  hourlyWarn: false
+  hourlyWarn: false,
+  includeOT: true,
+  isManager: false,
+  employeeId: false
 };
 
 /* ===== RPC ===== */
@@ -378,7 +394,15 @@ async function rpc(route,params){
     headers:{'Content-Type':'application/json'},
     body:JSON.stringify({jsonrpc:'2.0',method:'call',id:Date.now(),params:params||{}})});
   const j=await r.json();
-  if(j.error)throw j.error;
+  if(j.error){
+    // Session expired → redirect to login
+    const msg = j.error.message || j.error.data?.message || '';
+    if(msg.includes('Session') || j.error.code === 100){
+      window.location.href = '/web/login?redirect=' + encodeURIComponent(location.pathname);
+      return;
+    }
+    throw j.error;
+  }
   return j.result;
 }
 async function orm(m,fn,a,k){return rpc('/web/dataset/call_kw',{model:m,method:fn,args:a||[],kwargs:k||{}});}
@@ -393,6 +417,8 @@ function calcWeekdayOT(hours, rate) {
   pay += h1 * rate * (4/3);             // ×1.34
   const h2 = Math.min(Math.max(hours - 2, 0), 2); // 再 2 小時
   pay += h2 * rate * (5/3);             // ×1.67
+  const h3 = Math.max(hours - 4, 0);    // 超過 4h（違法但仍須給付）
+  pay += h3 * rate * (5/3);             // ×1.67（同第二級）
   return pay;
 }
 
@@ -414,7 +440,7 @@ function calcLeaveDeduction(days, rate) {
   return days * rate * 8;               // 日薪 = 時薪 × 8
 }
 
-// 調休抵銷
+// 補班抵銷
 function calcCompOffset(otHours, leaveDays, rate) {
   const otDays = otHours / 8;
   const offsetDays = Math.min(otDays, leaveDays);
@@ -431,6 +457,74 @@ function clampOT(weekdayH, restdayH) {
   return { weekdayH: weekdayH * ratio, restdayH: restdayH * ratio, capped: true };
 }
 
+// 國定假日加班費 (勞基法§39)
+// 最低 1 日薪，超過 8h 部分用 8/3 倍率
+function calcHolidayOT(hours, rate, dailyRate) {
+  if (hours <= 0) return 0;
+  let pay = dailyRate;                    // ≤8h：最低 1 日薪
+  if (hours > 8) {
+    pay += (hours - 8) * rate * (8/3);    // >8h：8/3 倍率
+  }
+  return Math.round(pay);
+}
+
+/* ===== 勞健保 (2026年度 / 115年) ===== */
+// 勞保費率 12.5%（普通事故 11.5% + 就業保險 1%），115年1月1日起
+const LI_RATE      = 0.125;     // 勞保總費率（含就保）
+const LI_EE_SHARE  = 0.20;      // 勞工自付 20%
+const LI_ER_SHARE  = 0.70;      // 雇主負擔 70%
+const NHI_RATE     = 0.0517;    // 健保費率 5.17%
+const NHI_EE_SHARE = 0.30;      // 健保勞工 30%
+const NHI_ER_SHARE = 0.60;      // 健保雇主 60%
+const NHI_AVG_DEP  = 0.56;      // BNHI 平均眷屬比（115年）
+const OA_RATE      = 0.0017;    // 職災保險 0.17%（行業別不同）
+const PENSION_ER   = 0.06;      // 勞退雇主提繳 6%
+
+// 個別員工保費覆寫（預設全員 45,800 級距）
+// 格式：{ liEE: 勞保自付, nhiEE: 健保自付 }
+const INS_OVERRIDE = {
+  'Peter_林昱恆': { liEE: 1145, nhiEE: 1083 },
+};
+
+// 勞健保計算
+function calcInsurance(wage, nhiDeps, empName) {
+  const ov = INS_OVERRIDE[empName];
+  if (ov) {
+    // 有覆寫：直接用指定金額，雇主端仍以 45,800 算
+    const B = 45800;
+    return {
+      liEE: ov.liEE, nhiEE: ov.nhiEE, totalEE: ov.liEE + ov.nhiEE,
+      liER: Math.ceil(B * LI_RATE * LI_ER_SHARE),
+      nhiER: Math.round(B * NHI_RATE * NHI_ER_SHARE * (1 + NHI_AVG_DEP)),
+      oaER: Math.round(B * OA_RATE),
+      penER: Math.round(B * PENSION_ER),
+      totalER: Math.ceil(B * LI_RATE * LI_ER_SHARE) + Math.round(B * NHI_RATE * NHI_ER_SHARE * (1 + NHI_AVG_DEP)) + Math.round(B * OA_RATE) + Math.round(B * PENSION_ER)
+    };
+  }
+  const B = 45800;
+  const deps = Math.min(nhiDeps || 0, 3);
+  const liEE  = Math.round(B * LI_RATE * LI_EE_SHARE);
+  const nhiEE = Math.round(B * NHI_RATE * NHI_EE_SHARE * (1 + deps));
+  const liER  = Math.ceil(B * LI_RATE * LI_ER_SHARE);
+  const nhiER = Math.round(B * NHI_RATE * NHI_ER_SHARE * (1 + NHI_AVG_DEP));
+  const oaER  = Math.round(B * OA_RATE);
+  const penER = Math.round(B * PENSION_ER);
+  return {
+    liEE, nhiEE, totalEE: liEE + nhiEE,
+    liER, nhiER, oaER, penER, totalER: liER + nhiER + oaER + penER
+  };
+}
+
+// UTC datetime string → 台灣日期 (YYYY-MM-DD)
+// Odoo 存 UTC，台灣 UTC+8，早上8點前的打卡在UTC是前一天
+function utcToTWDate(s) {
+  if (!s || typeof s !== 'string') return '';
+  const d = new Date(s.replace(' ', 'T') + 'Z'); // parse as UTC
+  const tw = d.getTime() + 8 * 3600000;           // +8h in ms
+  const t = new Date(tw);
+  return t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0') + '-' + String(t.getUTCDate()).padStart(2, '0');
+}
+
 // 金額格式化
 function famt(n) {
   return '$' + Math.round(n).toLocaleString('zh-TW');
@@ -438,7 +532,8 @@ function famt(n) {
 
 // 小時格式化
 function fhrs(n) {
-  return n.toFixed(1);
+  const v = Number(n);
+  return isNaN(v) ? '0.0' : v.toFixed(1);
 }
 
 /* ===== INIT ===== */
@@ -451,11 +546,20 @@ async function init() {
     }
     STATE.uid = sess.uid;
     STATE.coName = sess.company_name || '';
+
     document.getElementById('sb-name').textContent = sess.name || sess.username || '使用者';
     document.getElementById('sb-company').textContent = STATE.coName;
     document.getElementById('sb-avatar').src = '/web/image/res.users/' + sess.uid + '/avatar_128';
     updateMonthLabel();
     await loadAll();
+
+    // 員工模式：隱藏管理功能，更新標題
+    if (!STATE.isManager) {
+      document.querySelectorAll('.mgr-only').forEach(el => el.style.display = 'none');
+      document.getElementById('page-title').textContent = '我的薪資';
+      document.getElementById('sb-brand-title').textContent = '我的薪資';
+      document.getElementById('sb-nav-title').textContent = '我的薪資';
+    }
   } catch(e) {
     console.error('Init error', e);
     toast('初始化失敗：' + (e.message || JSON.stringify(e)), 'er');
@@ -476,64 +580,57 @@ async function loadAll() {
       loadAttendance(),
       loadLeaves()
     ]);
-    computeAll();
-    render();
+    try { computeAll(); } catch(ce) {
+      console.error('computeAll error', ce);
+      throw ce;
+    }
+    console.log('STATE.employees count:', STATE.employees.size, [...STATE.employees.keys()]);
+    console.log('STATE.payroll count:', STATE.payroll.length, STATE.payroll.map(r => r.name));
+    try { render(); } catch(re) {
+      console.error('render error', re);
+      throw re;
+    }
   } catch(e) {
     console.error('loadAll error', e);
-    toast('資料載入失敗：' + (e.message || JSON.stringify(e)), 'er');
+    toast('資料載入失敗：' + (e.message || String(e)), 'er');
     document.getElementById('payroll-body').innerHTML =
-      '<tr class="empty-row"><td colspan="11"><i class="fa fa-exclamation-triangle"></i>載入失敗，請重新整理</td></tr>';
+      '<tr class="empty-row"><td colspan="13"><i class="fa fa-exclamation-triangle"></i>載入失敗：' + (e.message || String(e)) + '</td></tr>';
   }
 }
 
 async function loadEmployees() {
   STATE.employees.clear();
   STATE.hourlyWarn = false;
-  let fields = ['name', 'department_id'];
-  let hasHourlyCost = true;
-  try {
-    const result = await orm('hr.employee', 'search_read',
-      [[['active','=',true]]],
-      { fields: ['name', 'department_id', 'hourly_cost'], limit: false }
-    );
-    for (const emp of result) {
-      if (!emp.hourly_cost && emp.hourly_cost !== 0) {
-        STATE.hourlyWarn = true;
-      }
-      STATE.employees.set(emp.id, {
-        id: emp.id,
-        name: emp.name,
-        deptId: emp.department_id ? emp.department_id[0] : null,
-        deptName: emp.department_id ? emp.department_id[1] : '未指派',
-        rate: emp.hourly_cost || 0
-      });
-    }
-  } catch(e) {
-    // Fallback: hourly_cost field may not exist
-    console.warn('hourly_cost not available, trying without it', e);
-    STATE.hourlyWarn = true;
-    const result = await orm('hr.employee', 'search_read',
-      [[['active','=',true]]],
-      { fields: ['name', 'department_id'], limit: false }
-    );
-    for (const emp of result) {
-      STATE.employees.set(emp.id, {
-        id: emp.id,
-        name: emp.name,
-        deptId: emp.department_id ? emp.department_id[0] : null,
-        deptName: emp.department_id ? emp.department_id[1] : '未指派',
-        rate: 0
-      });
-    }
+  const data = await rpc('/hr_attendance/payroll_employees');
+  STATE.isManager = data.is_manager;
+  STATE.employeeId = data.employee_id;
+  console.log('loadEmployees result:', JSON.stringify(data));
+  for (const emp of data.employees) {
+    const wage = emp.wage || 0;
+    if (!wage) STATE.hourlyWarn = true;
+    STATE.employees.set(emp.id, {
+      id: emp.id,
+      name: emp.name,
+      deptId: emp.department_id[0],
+      deptName: emp.department_id[1],
+      wage: wage,
+      rate: wage / 240
+    });
   }
-  // Show or hide warning
   document.getElementById('hourly-warn').classList.toggle('hid', !STATE.hourlyWarn);
 }
 
 async function loadDepartments() {
+  if (!STATE.isManager) {
+    // Non-managers only see themselves, hide department filter
+    document.getElementById('dept-filter').style.display = 'none';
+    STATE.departments = [];
+    return;
+  }
   const result = await orm('hr.department', 'search_read', [[]], { fields: ['id', 'name'], limit: false });
   STATE.departments = result;
   const sel = document.getElementById('dept-filter');
+  sel.style.display = '';
   // Preserve current value
   const cur = sel.value;
   sel.innerHTML = '<option value="">全部部門</option>';
@@ -550,16 +647,26 @@ function getMonthRange() {
   const [y, m] = STATE.month.split('-').map(Number);
   const start = new Date(y, m - 1, 1);
   const end = new Date(y, m, 1);
-  const fmt = d => d.toISOString().slice(0, 10) + ' 00:00:00';
-  return { start: fmt(start), end: fmt(end), startDate: start, endDate: end };
+  // Odoo 存 UTC，台灣 UTC+8 → 台灣月初 00:00 = UTC 前一天 16:00
+  // 多撈前後 8h 確保跨時區的打卡不遺漏，computeAll 用 utcToTWDate 再精確歸日
+  const fmtUTC = d => {
+    const u = new Date(d.getTime() - 8 * 3600000); // 台灣時間 → UTC
+    return u.getFullYear() + '-' + String(u.getMonth() + 1).padStart(2, '0') + '-' + String(u.getDate()).padStart(2, '0')
+      + ' ' + String(u.getHours()).padStart(2, '0') + ':00:00';
+  };
+  return { start: fmtUTC(start), end: fmtUTC(end), startDate: start, endDate: end };
 }
 
 async function loadAttendance() {
   STATE.attendance.clear();
   const { start, end } = getMonthRange();
+  const domain = [['check_in','>=',start],['check_in','<',end]];
+  if (!STATE.isManager && STATE.employeeId) {
+    domain.push(['employee_id','=',STATE.employeeId]);
+  }
   const result = await orm('hr.attendance', 'search_read',
-    [[['check_in','>=',start],['check_in','<',end]]],
-    { fields: ['employee_id','check_in','check_out','worked_hours'], limit: false }
+    [domain],
+    { fields: ['employee_id','check_in','check_out','worked_hours'], limit: 5000 }
   );
   for (const rec of result) {
     const eid = rec.employee_id[0];
@@ -572,9 +679,13 @@ async function loadLeaves() {
   STATE.leaves.clear();
   const { start, end } = getMonthRange();
   try {
+    const domain = [['state','=','validate'],['date_from','<',end],['date_to','>=',start]];
+    if (!STATE.isManager && STATE.employeeId) {
+      domain.push(['employee_id','=',STATE.employeeId]);
+    }
     const result = await orm('hr.leave', 'search_read',
-      [[['state','=','validate'],['date_from','<',end],['date_to','>=',start]]],
-      { fields: ['employee_id','number_of_days','holiday_status_id','date_from','date_to'], limit: false }
+      [domain],
+      { fields: ['employee_id','number_of_days','holiday_status_id','date_from','date_to'], limit: 1000 }
     );
     for (const rec of result) {
       const eid = rec.employee_id[0];
@@ -586,77 +697,344 @@ async function loadLeaves() {
   }
 }
 
+/* ===== ROC 115年 (2026) 國定假日 ===== */
+// 依行政院人事行政總處公告之115年政府行政機關辦公日曆表
+// 2026年起取消補班制度，改為「補假不補班」
+const HOLIDAYS_115 = new Set([
+  '2026-01-01', // 元旦（四）
+  '2026-02-15', // 小年夜（日）— 新增國定假日
+  '2026-02-16', // 除夕（一）
+  '2026-02-17', // 春節初一（二）
+  '2026-02-18', // 春節初二（三）
+  '2026-02-19', // 春節初三（四）
+  '2026-02-20', // 小年夜補假（五）— 2/15 週日→2/20 週五
+  '2026-02-27', // 和平紀念日補假（五）— 2/28 週六→2/27 週五
+  '2026-02-28', // 和平紀念日（六）
+  '2026-04-03', // 兒童節補假（五）— 4/4 週六→4/3 週五
+  '2026-04-04', // 兒童節（六）
+  '2026-04-05', // 清明節（日）
+  '2026-04-06', // 清明節補假（一）— 4/5 週日→4/6 週一
+  '2026-05-01', // 勞動節（五）
+  '2026-06-19', // 端午節（五）
+  '2026-09-25', // 中秋節（五）
+  '2026-09-28', // 教師節/孔子誕辰（一）— 新增國定假日
+  '2026-10-09', // 國慶日補假（五）— 10/10 週六→10/9 週五
+  '2026-10-10', // 國慶日（六）
+  '2026-10-25', // 光復節（日）— 新增國定假日
+  '2026-10-26', // 光復節補假（一）— 10/25 週日→10/26 週一
+  '2026-12-25', // 行憲紀念日（五）— 新增國定假日
+]);
+
+// 2026年起無補班日
+const MAKEUP_WORK_115 = new Set([]);
+
+// 部門排班設定
+// workDays: 工作日 (1=週一 … 5=週五)；stdH: 每天標準工時（超過才算加班）
+// free: 自由出勤，純按打卡時數（每週40h為標準）
+// compLeave: 月總工時制，可自由補班（額外時數先補缺勤再算加班）
+// compLeave=false: 每日出勤制，不可補班（額外時數直接算加班）
+const DEPT_SCHEDULE = {
+  'ceo\u8fa6\u516c\u5ba4': { workDays: new Set([1,2,3,4,5]), stdH: 8, free: true, compLeave: true },   // CEO辦公室：自由出勤，純按打卡時數
+  '\u696d\u52d9\u90e8': { workDays: new Set([1,2,3,4,5]), stdH: 8, compLeave: true },                   // 業務部：週一~週五 8h，可補班
+  '\u7814\u767c\u90e8': { workDays: new Set([1,2,3,4]), stdH: 10, compLeave: true },                     // 研發部：週一~週四 10h，可補班
+  '\u4ea4\u6613\u90e8': { workDays: new Set([1,2,3,4,5]), stdH: 8, compLeave: false },                   // 交易部：週一~週五 8h，不可補班
+};
+const DEFAULT_SCHEDULE = { workDays: new Set([1,2,3,4,5]), stdH: 8, compLeave: true }; // 預設同業務部
+function getSchedule(deptName) { return DEPT_SCHEDULE[deptName] || DEFAULT_SCHEDULE; }
+
+// 假別薪資分類：unpaid=不給薪, halfpay=半薪, paid=給薪
+// 支援中英文假別名稱
+function classifyLeave(typeName) {
+  if (!typeName) return 'unpaid';
+  const n = typeName.toLowerCase();
+  // 不給薪：事假、調休、Unpaid
+  if (n.includes('事假') || n.includes('調休') || n === 'unpaid' || n.includes('unpaid leave')) return 'unpaid';
+  // 半薪：病假、生理假、Sick
+  if (n.includes('病假') || n.includes('生理假') || n.includes('sick')) return 'halfpay';
+  // 給薪：特休、婚假、喪假、產假、陪產假、公假、Paid Time Off、Compensatory、Marriage、Maternity、Paternity
+  if (n.includes('特休') || n.includes('年假') || n.includes('婚假') || n.includes('喪假')
+    || n.includes('產假') || n.includes('陪產') || n.includes('公假') || n.includes('補假')
+    || n.includes('paid time off') || n.includes('compensat') || n.includes('marriage')
+    || n.includes('maternity') || n.includes('paternity') || n.includes('bereavement')
+    || n.includes('公傷')) return 'paid';
+  // 加班補休：Extra Hours / 加班時數 → 給薪（不扣款）
+  if (n.includes('加班') || n.includes('extra hour') || n.includes('extra time')) return 'paid';
+  return 'unpaid'; // 未知假別預設不給薪
+}
+
+// ISO week key (e.g. "2026-W13")
+function getWeekKey(dateStr) {
+  const dt = new Date(dateStr + 'T00:00:00');
+  const d = new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()));
+  const dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+  return d.getUTCFullYear() + '-W' + String(weekNo).padStart(2, '0');
+}
+
+// 日期類型分類（勞基法）
+// workday=工作日 | rest=休息日(週六) | off=例假日(週日) | holiday=國定假日
+function classifyDate(dateKey, schedule) {
+  if (HOLIDAYS_115.has(dateKey)) return 'holiday';
+  const dow = new Date(dateKey + 'T00:00:00').getDay();
+  // 補班日（週六但要上班）→ 視為工作日
+  if (MAKEUP_WORK_115.has(dateKey)) return 'workday';
+  if (dow === 0) return 'off';
+  if (dow === 6) return 'rest';
+  const sched = schedule || DEFAULT_SCHEDULE;
+  if (!sched.workDays.has(dow)) return 'rest'; // 排班外工作日 → 視同休息日
+  return 'workday';
+}
+
 /* ===== COMPUTE ===== */
 function computeAll() {
   STATE.payroll = [];
+  const [yr, mo] = STATE.month.split('-').map(Number);
+  const mStart = new Date(yr, mo-1, 1), mEnd = new Date(yr, mo, 0);
+
+  // 月份狀態：過去 / 當月 / 未來
+  const now = new Date();
+  const currentMonthStr = now.toISOString().slice(0,7);
+  const isPastMonth = STATE.month < currentMonthStr;
+  const isCurrentMonth = STATE.month === currentMonthStr;
+  const daysInMonth = mEnd.getDate();
+  // 已過日曆天數（用於按比例計薪）
+  const elapsedCalDays = isPastMonth ? daysInMonth
+                       : isCurrentMonth ? Math.min(now.getDate(), daysInMonth)
+                       : 0;
+  // 有效截止日（workday 只計到這天）
+  const effectiveEnd = isPastMonth ? mEnd
+                     : isCurrentMonth ? new Date(yr, mo-1, now.getDate())
+                     : new Date(yr, mo-1, 0);
+
   for (const [eid, emp] of STATE.employees) {
     const records = STATE.attendance.get(eid) || [];
     const leaveRecords = STATE.leaves.get(eid) || [];
-    const rate = emp.rate;
+    const wage = emp.wage;
+    const rate = emp.rate;        // 時薪 = 月薪 ÷ 240
+    const sched = getSchedule(emp.deptName);  // 取得部門排班
+    const isFree = !!sched.free;  // 自由出勤（如 ceo辦公室）
 
-    // Classify hours
-    let totalWorked = 0;
-    let weekdayOTRaw = 0;
-    let restdayOTRaw = 0;
-    let normalH = 0;
-
-    for (const rec of records) {
-      const wh = rec.worked_hours || 0;
-      totalWorked += wh;
-
-      const day = new Date(rec.check_in).getDay(); // 0=Sun, 6=Sat
-      if (day === 0 || day === 6) {
-        // Weekend: all hours count as OT
-        if (day === 6) {
-          restdayOTRaw += wh; // Saturday = rest day
-        } else {
-          restdayOTRaw += wh; // Sunday = holiday, treated as rest day OT for simplicity
-        }
-      } else {
-        // Weekday: first 8h normal, rest is OT
-        if (wh > 8) {
-          normalH += 8;
-          weekdayOTRaw += wh - 8;
-        } else {
-          normalH += wh;
+    // 計算本月應工作天數（全月 + 截至今日已過）
+    const workdayKeys = new Set();       // 只含截至今日的工作日
+    let reqWorkdays = 0;                 // 截至今日應出勤天數
+    let fullReqWorkdays = 0;             // 全月應出勤天數
+    for (let d = new Date(mStart); d <= mEnd; d.setDate(d.getDate()+1)) {
+      const dow = d.getDay();
+      const key = yr + '-' + String(mo).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+      if (HOLIDAYS_115.has(key)) continue;
+      if (MAKEUP_WORK_115.has(key) || sched.workDays.has(dow)) {
+        fullReqWorkdays++;
+        if (d <= effectiveEnd) {
+          reqWorkdays++;
+          workdayKeys.add(key);
         }
       }
     }
+    const normalH = reqWorkdays * sched.stdH;
+    const fullNormalH = fullReqWorkdays * sched.stdH;
+    // 按已過日曆天比例計薪（當月進行中不給滿月薪）
+    const proRatedWage = elapsedCalDays > 0 ? Math.round(wage * elapsedCalDays / daysInMonth) : 0;
 
-    // Clamp OT to 46h
-    const ot = clampOT(weekdayOTRaw, restdayOTRaw);
+    // 計算已出勤天數與已出勤時數；區分工作日打卡 vs 全部打卡
+    // 注意：有 check_in 但尚未 check_out 的記錄（worked_hours=0）仍計為已出勤
+    const actualDaysSet = new Set();
+    let actualH = 0;
+    let actualWorkdayCount = 0;
+    for (const rec of records) {
+      if (!rec.check_in || typeof rec.check_in !== 'string') continue;
+      const dateKey = utcToTWDate(rec.check_in);
+      if (!dateKey) continue;
+      if (!actualDaysSet.has(dateKey)) {
+        actualDaysSet.add(dateKey);
+        if (workdayKeys.has(dateKey)) actualWorkdayCount++;
+      }
+      const wh = rec.worked_hours || 0;
+      if (wh > 0) actualH += wh;
+    }
+    const actualDays = actualDaysSet.size;
 
-    // Leave days
-    let leaveDays = 0;
-    for (const lv of leaveRecords) {
-      leaveDays += lv.number_of_days || 0;
+    // 分類未出勤工作日
+    let unpaidDays = 0, halfpayDays = 0, paidDays = 0;
+
+    {
+      // 到職日 = 本月第一次打卡日（之前的工作日算不給薪）
+      const firstCheckIn = records.length > 0
+        ? records.map(r => r.check_in).filter(c => c && typeof c === 'string').map(c => utcToTWDate(c)).filter(Boolean).sort()[0] || null
+        : null;
+
+      // workdayKeys 已限定到 effectiveEnd，無需再過濾未來日
+      const missedWorkdays = [];
+      for (const key of workdayKeys) {
+        if (!actualDaysSet.has(key)) missedWorkdays.push(key);
+      }
+
+      for (const mKey of missedWorkdays) {
+        const mDate = new Date(mKey + 'T00:00:00');
+
+        // 到職前的工作日 → 不給薪（尚未到職）
+        if (firstCheckIn && mKey < firstCheckIn) {
+          unpaidDays++;
+          continue;
+        }
+
+        // 查請假紀錄
+        let payType = null;
+        for (const lv of leaveRecords) {
+          const lvFrom = new Date(lv.date_from);
+          const lvTo = new Date(lv.date_to);
+          const fromDay = new Date(lvFrom.getFullYear(), lvFrom.getMonth(), lvFrom.getDate());
+          const toDay = new Date(lvTo.getFullYear(), lvTo.getMonth(), lvTo.getDate());
+          if (mDate >= fromDay && mDate <= toDay) {
+            const typeName = Array.isArray(lv.holiday_status_id) ? lv.holiday_status_id[1] : '';
+            payType = classifyLeave(typeName);
+            break;
+          }
+        }
+        if (isFree && !payType) {
+          // 自由出勤：到職後無請假紀錄且未到班 → 不算曠職
+          continue;
+        }
+        if (!payType || payType === 'unpaid') unpaidDays++;      // 曠職 + 事假 + 調休
+        else if (payType === 'halfpay') halfpayDays++;            // 病假 + 生理假
+        else paidDays++;                                          // 特休 + 婚喪產陪公假
+      }
     }
 
-    // Calculations
+    // 按周分組打卡記錄，以 40h/周 為加班門檻
+    const weekMap = new Map();
+    for (const rec of records) {
+      const wh = rec.worked_hours || 0;
+      if (wh <= 0) continue;
+      if (!rec.check_in || typeof rec.check_in !== 'string') continue;
+      const dateKey = utcToTWDate(rec.check_in);
+      if (!dateKey) continue;
+      const weekKey = getWeekKey(dateKey);
+      const type = classifyDate(dateKey, sched);
+      if (!weekMap.has(weekKey)) weekMap.set(weekKey, { weekday: 0, rest: 0, holiday: 0, off: 0 });
+      const w = weekMap.get(weekKey);
+      if (type === 'workday') w.weekday += wh;
+      else if (type === 'rest') w.rest += wh;
+      else if (type === 'holiday') w.holiday += wh;
+      else if (type === 'off') w.off += wh;  // 例假日（週日）出勤
+    }
+
+    let weekdayOTRaw = 0, restdayH = 0, holidayH = 0, offH = 0;
+    for (const [, w] of weekMap) {
+      restdayH += w.rest;      // 休息日工時（全算加班，勞基法§24II）
+      holidayH += w.holiday;   // 國定假日工時（工資加倍，勞基法§39）
+      offH += w.off;           // 例假日工時（工資加倍，勞基法§40）
+      if (w.weekday > 40) weekdayOTRaw += w.weekday - 40;  // 平日超過40h部分
+    }
+
+    const dailyRate = wage / 30;
+
+    // 各類扣款：不給薪(全扣)、半薪(扣半)、給薪(不扣)
+    const grossUnpaidDeduct = Math.round(unpaidDays * dailyRate);
+    const grossHalfpayDeduct = Math.round(halfpayDays * dailyRate * 0.5);
+    const grossTotalDeduct = grossUnpaidDeduct + grossHalfpayDeduct;
+
+    let compOffsetAmt = 0;
+    let effWeekdayOT = weekdayOTRaw, effRestdayH = restdayH, effHolidayH = holidayH + offH;
+    const totalExtraH = weekdayOTRaw + restdayH + holidayH + offH;
+    let finalUnpaidDeduct = grossUnpaidDeduct;
+    let finalHalfpayDeduct = grossHalfpayDeduct;
+
+    if (sched.compLeave) {
+      // ── 月總工時制（業務部、研發部等）──
+      // 不給薪扣款可由工時達標補回，半薪/給薪不受影響
+      const surplusH = actualH - normalH;
+
+      if (surplusH >= 0) {
+        // 工時達標 → 不給薪全額補回
+        compOffsetAmt = grossUnpaidDeduct;
+        finalUnpaidDeduct = grossUnpaidDeduct; // 先扣再補，顯示用
+
+        // 超出時數 = 加班
+        if (totalExtraH > 0 && surplusH < totalExtraH) {
+          const ratio = surplusH / totalExtraH;
+          effWeekdayOT = weekdayOTRaw * ratio;
+          effRestdayH = restdayH * ratio;
+          effHolidayH = (holidayH + offH) * ratio;
+        }
+      } else {
+        // 工時不足 → 部分補回不給薪扣款
+        const shortfallH = -surplusH;
+        const shortfallDeduct = Math.round(shortfallH * rate);
+        compOffsetAmt = Math.max(0, grossUnpaidDeduct - shortfallDeduct);
+        finalUnpaidDeduct = grossUnpaidDeduct;
+
+        // 工時不足無加班
+        effWeekdayOT = 0; effRestdayH = 0; effHolidayH = 0;
+      }
+    }
+    // 交易部 (compLeave=false): 無補班，扣款直接生效，compOffsetAmt=0
+
+    // 月加班上限 46h（勞基法§32II）
+    const ot = clampOT(effWeekdayOT, effRestdayH);
+
+    // 加班費計算
     const weekdayOTPay = calcWeekdayOT(ot.weekdayH, rate);
     const restdayOTPay = calcRestdayOT(ot.restdayH, rate);
-    const otPay = weekdayOTPay + restdayOTPay;
+    const holidayOTPay = calcHolidayOT(effHolidayH, rate, dailyRate);
+    const otPay = weekdayOTPay + restdayOTPay + holidayOTPay;
 
-    const totalOTHours = ot.weekdayH + ot.restdayH;
-    const comp = calcCompOffset(totalOTHours, leaveDays, rate);
+    // 扣減法（主顯示）：滿月薪 − 缺勤扣款 + 加班費 + 補班抵銷 = 稅前薪資
+    const totalPay = Math.max(0, Math.round(wage + otPay - finalUnpaidDeduct - finalHalfpayDeduct + compOffsetAmt));
+    // 比例法（括弧參考）
+    const proRatedTotalPay = Math.max(0, Math.round(proRatedWage + otPay - finalUnpaidDeduct - finalHalfpayDeduct + compOffsetAmt));
 
-    const normalPay = normalH * rate;
-    const totalPay = normalPay + otPay - comp.netDeduction;
+    // ── 勞健保 ──
+    const ins = calcInsurance(wage, 0, emp.name);
+    const legalDeduct = ins.totalEE;
+    const netPay = Math.max(0, totalPay - legalDeduct);
+    const proRatedNetPay = Math.max(0, proRatedTotalPay - legalDeduct);
 
     STATE.payroll.push({
       id: eid,
       name: emp.name,
       dept: emp.deptName,
       deptId: emp.deptId,
+      free: isFree,
+      compLeave: !!sched.compLeave,
+      schedLabel: (function(){
+        if (isFree) return '40hr/\u9031/\u4ee5\u6708\u8a08';
+        const weeklyH = sched.workDays.size * sched.stdH;
+        if (sched.compLeave && weeklyH === 40) return '40hr/\u9031/\u4ee5\u6708\u8a08';
+        if (sched.compLeave) return sched.workDays.size + '\u5929/' + sched.stdH + 'h (\u53ef\u88dc\u73ed)';
+        return sched.workDays.size + '\u5929/' + sched.stdH + 'h';
+      })(),
+      stdH: sched.stdH,
+      wage: wage,
+      proRatedWage: proRatedWage,
       rate: rate,
+      dailyRate: dailyRate,
       normalH: Math.round(normalH * 10) / 10,
+      fullNormalH: Math.round(fullNormalH * 10) / 10,
+      actualDays: actualDays,
+      actualH: Math.round(actualH * 10) / 10,
+      reqWorkdays: reqWorkdays,
+      fullReqWorkdays: fullReqWorkdays,
+      elapsedCalDays: elapsedCalDays,
+      daysInMonth: daysInMonth,
+      isCurrentMonth: isCurrentMonth,
       weekdayOT: Math.round(ot.weekdayH * 10) / 10,
       restdayOT: Math.round(ot.restdayH * 10) / 10,
       otPay: Math.round(otPay),
-      leaveDays: Math.round(leaveDays * 10) / 10,
-      leaveDeduct: Math.round(calcLeaveDeduction(leaveDays, rate)),
-      compOffset: Math.round(comp.offsetAmount),
-      totalPay: Math.round(totalPay),
+      unpaidDays: unpaidDays,
+      unpaidDeduct: finalUnpaidDeduct,
+      halfpayDays: halfpayDays,
+      halfpayDeduct: finalHalfpayDeduct,
+      paidDays: paidDays,
+      compOffset: compOffsetAmt,
+      totalPay: totalPay,
+      proRatedTotalPay: proRatedTotalPay,
+      // 勞健保
+      ins: ins,
+      legalDeduct: legalDeduct,
+      netPay: netPay,
+      proRatedNetPay: proRatedNetPay,
       capped: ot.capped
     });
   }
@@ -666,9 +1044,11 @@ function computeAll() {
 function render() {
   // Filter
   let data = STATE.payroll;
+  console.log('render: data before filter:', data.length, 'filter.dept:', STATE.filter.dept);
   if (STATE.filter.dept) {
     const dId = parseInt(STATE.filter.dept);
     data = data.filter(r => r.deptId === dId);
+    console.log('render: data after filter:', data.length);
   }
 
   // Sort
@@ -694,25 +1074,50 @@ function render() {
     }
   });
 
+  // Month progress banner
+  const nowStr = new Date().toISOString().slice(0,7);
+  const isCurrentMonthView = STATE.month === nowStr;
+  const isFutureMonth = STATE.month > nowStr;
+  const progressEl = document.getElementById('month-progress');
+  if (isCurrentMonthView) {
+    progressEl.classList.remove('hid');
+    const [_y, _m] = STATE.month.split('-').map(Number);
+    const dim = new Date(_y, _m, 0).getDate();
+    const ecd = Math.min(new Date().getDate(), dim);
+    document.getElementById('month-progress-text').textContent =
+      '本月進行中（已過 ' + ecd + '/' + dim + ' 天），薪資按比例計算，未到工作日不計入。';
+  } else if (isFutureMonth) {
+    progressEl.classList.remove('hid');
+    document.getElementById('month-progress-text').textContent = '本月尚未開始，無薪資資料。';
+  } else {
+    progressEl.classList.add('hid');
+  }
+
   // KPI
   const totals = {
     emp: data.length,
-    normalH: 0, otH: 0, totalPay: 0
+    normalH: 0, otH: 0, totalPay: 0, netPay: 0, erCost: 0
   };
   for (const r of data) {
     totals.normalH += r.normalH;
     totals.otH += r.weekdayOT + r.restdayOT;
-    totals.totalPay += r.totalPay;
+    const tp = STATE.includeOT ? r.totalPay : (r.totalPay - r.otPay);
+    totals.totalPay += tp;
+    totals.netPay += STATE.includeOT ? r.netPay : Math.max(0, r.netPay - r.otPay);
+    totals.erCost += r.ins.totalER;
   }
   document.getElementById('kpi-emp').textContent = totals.emp;
   document.getElementById('kpi-hours').textContent = fhrs(totals.normalH) + 'h';
   document.getElementById('kpi-ot').textContent = fhrs(totals.otH) + 'h';
-  document.getElementById('kpi-pay').textContent = famt(totals.totalPay);
+  document.getElementById('kpi-pay').textContent = famt(totals.netPay);
+  document.getElementById('kpi-pay-sub').textContent = STATE.isManager
+    ? '稅前 ' + famt(totals.totalPay) + ' ｜ 雇主成本 ' + famt(totals.erCost)
+    : '稅前 ' + famt(totals.totalPay);
 
   // Table body
   const tbody = document.getElementById('payroll-body');
   if (data.length === 0) {
-    tbody.innerHTML = '<tr class="empty-row"><td colspan="11"><i class="fa fa-inbox"></i>無符合條件的薪資資料</td></tr>';
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="13"><i class="fa fa-inbox"></i>無符合條件的薪資資料</td></tr>';
     document.getElementById('payroll-foot').classList.add('hid');
     document.getElementById('tbl-count').textContent = '';
     return;
@@ -723,40 +1128,53 @@ function render() {
     const capClass = r.capped ? ' capped' : '';
     html += `<tr>
       <td class="emp-name">${esc(r.name)}</td>
-      <td class="dept-name">${esc(r.dept)}</td>
-      <td class="num">${famt(r.rate)}</td>
-      <td class="num">${fhrs(r.normalH)}</td>
-      <td class="num${capClass}">${fhrs(r.weekdayOT)}${r.capped ? ' <span class="badge b-cap" title="已觸及46h上限">上限</span>' : ''}</td>
-      <td class="num${capClass}">${fhrs(r.restdayOT)}</td>
-      <td class="num amt">${famt(r.otPay)}</td>
-      <td class="num">${fhrs(r.leaveDays)}</td>
-      <td class="num" style="color:var(--err)">${r.leaveDeduct > 0 ? '-' + famt(r.leaveDeduct) : '$0'}</td>
+      <td class="dept-name">${esc(r.dept)}<br/><span style="font-size:.62rem;color:var(--tx3)">${esc(r.schedLabel)}</span></td>
+      <td class="num">${famt(r.wage)}${r.isCurrentMonth ? '<br/><span style="font-size:.6rem;color:var(--info)">已計 ' + r.elapsedCalDays + '/' + r.daysInMonth + ' 天 ' + famt(r.proRatedWage) + '</span>' : ''}</td>
+      <td class="num">${r.free
+        ? '<span style="color:var(--ok);font-weight:700">' + r.actualDays + '</span><span style="font-size:.7rem;color:var(--tx3)">天</span><br/><span style="color:var(--ok);font-weight:700">' + fhrs(r.actualH) + '</span><span style="font-size:.7rem;color:var(--tx3)">h</span>'
+        : '<span style="color:var(--ok);font-weight:700">' + r.actualDays + '</span><span style="font-size:.7rem">/' + r.reqWorkdays + (r.isCurrentMonth && r.fullReqWorkdays !== r.reqWorkdays ? '<span style="color:var(--tx3)">(' + r.fullReqWorkdays + ')</span>' : '') + '天</span><br/><span style="color:var(--ok);font-weight:700">' + fhrs(r.actualH) + '</span><span style="font-size:.7rem">/' + fhrs(r.normalH) + (r.isCurrentMonth && r.fullNormalH !== r.normalH ? '<span style="color:var(--tx3)">(' + fhrs(r.fullNormalH) + ')</span>' : '') + 'h</span>'}</td>
+      <td class="num${capClass}">${fhrs(r.weekdayOT)}${r.capped ? ' <span class="badge b-cap" title="已觸及46h上限">上限</span>' : ''}<br/><span style="font-size:.65rem;color:var(--tx3)">休 ${fhrs(r.restdayOT)}</span></td>
+      <td class="num amt" style="color:var(--ok)">${famt(r.otPay)}</td>
+      <td class="num" style="${r.unpaidDays > 0 ? 'color:var(--err);font-weight:700' : ''}">${r.unpaidDays}${r.unpaidDeduct > 0 ? '<br/><span style="font-size:.65rem;font-weight:400">-' + famt(r.unpaidDeduct) + '</span>' : ''}</td>
+      <td class="num" style="${r.halfpayDays > 0 ? 'color:var(--warn);font-weight:700' : ''}">${r.halfpayDays}${r.halfpayDeduct > 0 ? '<br/><span style="font-size:.65rem;font-weight:400">-' + famt(r.halfpayDeduct) + '</span>' : ''}</td>
+      <td class="num" style="${r.paidDays > 0 ? 'color:var(--ok);font-weight:700' : ''}">${r.paidDays}</td>
       <td class="num" style="color:var(--ok)">${r.compOffset > 0 ? '+' + famt(r.compOffset) : '$0'}</td>
-      <td class="num amt" style="font-size:.88rem">${famt(r.totalPay)}</td>
+      <td class="num">${famt(STATE.includeOT ? r.totalPay : r.totalPay - r.otPay)}${r.isCurrentMonth ? '<br/><span style="font-size:.6rem;color:var(--info);font-weight:400">(比例 ' + famt(STATE.includeOT ? r.proRatedTotalPay : r.proRatedTotalPay - r.otPay) + ')</span>' : ''}</td>
+      <td class="num" style="color:var(--err)">-${famt(r.legalDeduct)}<br/><span style="font-size:.58rem;font-weight:400;color:var(--tx3)">勞保${famt(r.ins.liEE)} 健保${famt(r.ins.nhiEE)}</span></td>
+      <td class="num amt" style="font-size:.88rem;font-weight:800">${famt(STATE.includeOT ? r.netPay : Math.max(0,r.netPay-r.otPay))}${r.isCurrentMonth ? '<br/><span style="font-size:.6rem;color:var(--info);font-weight:400">(比例 ' + famt(STATE.includeOT ? r.proRatedNetPay : Math.max(0,r.proRatedNetPay-r.otPay)) + ')</span>' : ''}</td>
     </tr>`;
   }
+  console.log('render: rows html length:', html.length, 'data count:', data.length, 'names:', data.map(r=>r.name));
   tbody.innerHTML = html;
 
   // Foot totals
-  const ft = { normalH:0, weekdayOT:0, restdayOT:0, otPay:0, leaveDays:0, leaveDeduct:0, compOffset:0, totalPay:0 };
+  const ft = { normalH:0, actualH:0, weekdayOT:0, restdayOT:0, otPay:0, unpaidDays:0, unpaidDeduct:0, halfpayDays:0, halfpayDeduct:0, paidDays:0, compOffset:0, totalPay:0, legalDeduct:0, netPay:0 };
   for (const r of data) {
     ft.normalH += r.normalH;
+    ft.actualH += r.actualH;
     ft.weekdayOT += r.weekdayOT;
     ft.restdayOT += r.restdayOT;
     ft.otPay += r.otPay;
-    ft.leaveDays += r.leaveDays;
-    ft.leaveDeduct += r.leaveDeduct;
+    ft.unpaidDays += r.unpaidDays;
+    ft.unpaidDeduct += r.unpaidDeduct;
+    ft.halfpayDays += r.halfpayDays;
+    ft.halfpayDeduct += r.halfpayDeduct;
+    ft.paidDays += r.paidDays;
     ft.compOffset += r.compOffset;
-    ft.totalPay += r.totalPay;
+    ft.totalPay += STATE.includeOT ? r.totalPay : (r.totalPay - r.otPay);
+    ft.legalDeduct += r.legalDeduct;
+    ft.netPay += STATE.includeOT ? r.netPay : Math.max(0, r.netPay - r.otPay);
   }
-  document.getElementById('ft-normalH').textContent = fhrs(ft.normalH);
-  document.getElementById('ft-weekdayOT').textContent = fhrs(ft.weekdayOT);
-  document.getElementById('ft-restdayOT').textContent = fhrs(ft.restdayOT);
+  document.getElementById('ft-normalH').innerHTML = fhrs(ft.actualH) + '/' + fhrs(ft.normalH) + 'h';
+  document.getElementById('ft-otH').innerHTML = fhrs(ft.weekdayOT) + '<br/><span style="font-size:.65rem;color:var(--tx3)">休 ' + fhrs(ft.restdayOT) + '</span>';
   document.getElementById('ft-otPay').textContent = famt(ft.otPay);
-  document.getElementById('ft-leaveDays').textContent = fhrs(ft.leaveDays);
-  document.getElementById('ft-leaveDeduct').textContent = ft.leaveDeduct > 0 ? '-' + famt(ft.leaveDeduct) : '$0';
+  document.getElementById('ft-unpaid').innerHTML = ft.unpaidDays + (ft.unpaidDeduct > 0 ? '<br/><span style="font-size:.65rem">-' + famt(ft.unpaidDeduct) + '</span>' : '');
+  document.getElementById('ft-halfpay').innerHTML = ft.halfpayDays + (ft.halfpayDeduct > 0 ? '<br/><span style="font-size:.65rem">-' + famt(ft.halfpayDeduct) + '</span>' : '');
+  document.getElementById('ft-paid').textContent = ft.paidDays;
   document.getElementById('ft-compOffset').textContent = ft.compOffset > 0 ? '+' + famt(ft.compOffset) : '$0';
   document.getElementById('ft-totalPay').textContent = famt(ft.totalPay);
+  document.getElementById('ft-legalDeduct').textContent = '-' + famt(ft.legalDeduct);
+  document.getElementById('ft-netPay').textContent = famt(ft.netPay);
   document.getElementById('payroll-foot').classList.remove('hid');
   document.getElementById('tbl-count').textContent = '共 ' + data.length + ' 位員工';
 }
@@ -766,7 +1184,7 @@ function render() {
 function chgMonth(delta) {
   const [y, m] = STATE.month.split('-').map(Number);
   const d = new Date(y, m - 1 + delta, 1);
-  STATE.month = d.toISOString().slice(0, 7);
+  STATE.month = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
   updateMonthLabel();
   loadAll();
 }
@@ -777,6 +1195,11 @@ function updateMonthLabel() {
 
 function applyFilter() {
   STATE.filter.dept = document.getElementById('dept-filter').value;
+  render();
+}
+
+function toggleOT(checked) {
+  STATE.includeOT = checked;
   render();
 }
 
@@ -802,47 +1225,44 @@ function doExportCSV() {
     return;
   }
 
-  const headers = ['員工','部門','時薪','正常工時','平日加班(h)','休息日加班(h)','加班費','請假天數','請假扣款','調休抵銷','應發薪資'];
+  const headers = ['員工','部門','月薪','平日加班(h)','休息日加班(h)','加班費','不給薪缺勤(天)','不給薪扣款','半薪缺勤(天)','半薪扣款','給薪缺勤(天)','補班抵銷','應發薪資','勞保自付','健保自付','勞健保合計','實發薪資','雇主勞保','雇主健保','雇主職災','雇主勞退','雇主成本合計'];
   const rows = [headers.join(',')];
 
   for (const r of data) {
+    const tp = STATE.includeOT ? r.totalPay : r.totalPay - r.otPay;
+    const np = STATE.includeOT ? r.netPay : Math.max(0, r.netPay - r.otPay);
     rows.push([
-      csvVal(r.name),
-      csvVal(r.dept),
-      Math.round(r.rate),
-      fhrs(r.normalH),
-      fhrs(r.weekdayOT),
-      fhrs(r.restdayOT),
-      Math.round(r.otPay),
-      fhrs(r.leaveDays),
-      Math.round(r.leaveDeduct),
-      Math.round(r.compOffset),
-      Math.round(r.totalPay)
+      csvVal(r.name), csvVal(r.dept), Math.round(r.wage),
+      fhrs(r.weekdayOT), fhrs(r.restdayOT), Math.round(r.otPay),
+      r.unpaidDays, Math.round(r.unpaidDeduct),
+      r.halfpayDays, Math.round(r.halfpayDeduct),
+      r.paidDays, Math.round(r.compOffset), Math.round(tp),
+      r.ins.liEE, r.ins.nhiEE, Math.round(r.legalDeduct), Math.round(np),
+      r.ins.liER, r.ins.nhiER, r.ins.oaER, r.ins.penER, r.ins.totalER
     ].join(','));
   }
 
   // Total row
-  const ft = { normalH:0, weekdayOT:0, restdayOT:0, otPay:0, leaveDays:0, leaveDeduct:0, compOffset:0, totalPay:0 };
+  const ft = { weekdayOT:0, restdayOT:0, otPay:0, unpaidDays:0, unpaidDeduct:0, halfpayDays:0, halfpayDeduct:0, paidDays:0, compOffset:0, totalPay:0, liEE:0, nhiEE:0, legalDeduct:0, netPay:0, liER:0, nhiER:0, oaER:0, penER:0, totalER:0 };
   for (const r of data) {
-    ft.normalH += r.normalH;
-    ft.weekdayOT += r.weekdayOT;
-    ft.restdayOT += r.restdayOT;
-    ft.otPay += r.otPay;
-    ft.leaveDays += r.leaveDays;
-    ft.leaveDeduct += r.leaveDeduct;
-    ft.compOffset += r.compOffset;
-    ft.totalPay += r.totalPay;
+    ft.weekdayOT += r.weekdayOT; ft.restdayOT += r.restdayOT; ft.otPay += r.otPay;
+    ft.unpaidDays += r.unpaidDays; ft.unpaidDeduct += r.unpaidDeduct;
+    ft.halfpayDays += r.halfpayDays; ft.halfpayDeduct += r.halfpayDeduct;
+    ft.paidDays += r.paidDays; ft.compOffset += r.compOffset;
+    ft.totalPay += STATE.includeOT ? r.totalPay : (r.totalPay - r.otPay);
+    ft.liEE += r.ins.liEE; ft.nhiEE += r.ins.nhiEE;
+    ft.legalDeduct += r.legalDeduct;
+    ft.netPay += STATE.includeOT ? r.netPay : Math.max(0, r.netPay - r.otPay);
+    ft.liER += r.ins.liER; ft.nhiER += r.ins.nhiER;
+    ft.oaER += r.ins.oaER; ft.penER += r.ins.penER; ft.totalER += r.ins.totalER;
   }
   rows.push([
     '合計','','',
-    fhrs(ft.normalH),
-    fhrs(ft.weekdayOT),
-    fhrs(ft.restdayOT),
-    Math.round(ft.otPay),
-    fhrs(ft.leaveDays),
-    Math.round(ft.leaveDeduct),
-    Math.round(ft.compOffset),
-    Math.round(ft.totalPay)
+    fhrs(ft.weekdayOT), fhrs(ft.restdayOT), Math.round(STATE.includeOT ? ft.otPay : 0),
+    ft.unpaidDays, Math.round(ft.unpaidDeduct), ft.halfpayDays, Math.round(ft.halfpayDeduct),
+    ft.paidDays, Math.round(ft.compOffset), Math.round(ft.totalPay),
+    ft.liEE, ft.nhiEE, Math.round(ft.legalDeduct), Math.round(ft.netPay),
+    ft.liER, ft.nhiER, ft.oaER, ft.penER, ft.totalER
   ].join(','));
 
   const csv = '\uFEFF' + rows.join('\n');

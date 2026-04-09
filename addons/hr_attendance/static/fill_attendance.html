@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>補建出勤記錄 2026/03</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ac:#0d9488;--ac-l:rgba(13,148,136,.1);--ac-d:#0f766e;--ac-t:#2dd4bf;
+  --ok:#16a34a;--ok-l:rgba(22,163,74,.1);
+  --err:#dc2626;--err-l:rgba(220,38,38,.1);
+  --warn:#ca8a04;--warn-l:rgba(202,138,4,.1);
+  --info:#2563eb;--info-l:rgba(37,99,235,.1);
+  --sb:#0f172a;--bg:#f1f5f9;--srf:#fff;--srf2:#f8fafc;
+  --bd:#e2e8f0;--bd2:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#94a3b8;
+  --r:10px;--r-s:6px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --sh-m:0 4px 16px rgba(0,0,0,.08);
+}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:var(--bg);color:var(--tx);font-size:15px;line-height:1.6}
+button{cursor:pointer;font-family:inherit}
+.hid{display:none!important}
+.sp{flex:1}
+
+/* Init overlay */
+#init{position:fixed;inset:0;background:var(--sb);z-index:999;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.65rem}
+.spin{display:inline-block;width:20px;height:20px;border:2.5px solid rgba(255,255,255,.1);
+  border-top-color:var(--ac-t);border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#init p{color:rgba(255,255,255,.35);font-size:.78rem}
+
+/* Layout */
+#app{max-width:1100px;margin:0 auto;padding:1.8rem 1.5rem 3rem;display:flex;flex-direction:column;gap:1.5rem}
+
+/* Topbar */
+.topbar{display:flex;align-items:center;gap:.85rem;background:var(--srf);
+  border:1px solid var(--bd);border-radius:var(--r);padding:1rem 1.4rem;box-shadow:var(--sh)}
+.tb-ic{width:38px;height:38px;border-radius:var(--r-s);background:var(--ac-l);color:var(--ac);
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.tb-title{font-size:.96rem;font-weight:800;color:var(--tx)}
+.tb-sub{font-size:.7rem;color:var(--tx3)}
+
+/* Btn */
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.52rem 1.1rem;
+  border-radius:var(--r-s);font-size:.82rem;font-weight:600;border:none;transition:all .15s}
+.btn-pr{background:var(--ac);color:#fff}
+.btn-pr:hover:not(:disabled){background:var(--ac-d);box-shadow:0 2px 8px rgba(13,148,136,.3)}
+.btn-pr:disabled{opacity:.45;cursor:not-allowed}
+.btn-gh{background:transparent;color:var(--tx2);border:1px solid var(--bd)}
+.btn-gh:hover{background:var(--srf2)}
+.btn-lg{padding:.7rem 1.8rem;font-size:.9rem}
+.btn-sm{padding:.36rem .7rem;font-size:.76rem}
+
+/* KPI */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.kpi{background:var(--srf);border:1px solid var(--bd);border-radius:var(--r);
+  padding:1.2rem 1.4rem;box-shadow:var(--sh);position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px}
+.kpi.ac::before{background:var(--ac)}
+.kpi.ok::before{background:var(--ok)}
+.kpi.wn::before{background:var(--warn)}
+.kpi.gr::before{background:var(--tx3)}
+.kpi-lbl{font-size:.63rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--tx3);margin-bottom:.4rem}
+.kpi-v{font-size:1.9rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.kpi.ac .kpi-v{color:var(--ac)}
+.kpi.ok .kpi-v{color:var(--ok)}
+.kpi.wn .kpi-v{color:var(--warn)}
+.kpi.gr .kpi-v{color:var(--tx3)}
+.kpi-d{font-size:.72rem;color:var(--tx3);margin-top:.3rem}
+
+/* Card */
+.tcard{background:var(--srf);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.tcard-hd{display:flex;align-items:center;gap:.5rem;padding:.9rem 1.3rem;
+  border-bottom:1px solid var(--bd);background:var(--srf2)}
+.tcard-t{font-size:.82rem;font-weight:700;color:var(--tx2)}
+.twrap{overflow-x:auto;overflow-y:auto;max-height:55vh}
+.twrap::-webkit-scrollbar{width:4px;height:4px}
+.twrap::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px}
+
+/* Table */
+table.mt{width:100%;border-collapse:collapse}
+.mt thead th{background:var(--srf2);padding:.65rem 1rem;text-align:left;font-size:.65rem;
+  font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--tx3);
+  border-bottom:1px solid var(--bd);white-space:nowrap;position:sticky;top:0;z-index:2}
+.mt thead th.num{text-align:right}
+.mt tbody tr{border-bottom:1px solid var(--bd)}
+.mt tbody tr:last-child{border-bottom:none}
+.mt tbody tr:hover{background:var(--srf2)}
+.mt td{padding:.7rem 1rem;font-size:.82rem;vertical-align:middle}
+.mt td.num{text-align:right;font-family:'Courier New',monospace;font-size:.76rem}
+
+/* Date chips */
+.date-chips{display:flex;flex-wrap:wrap;gap:.25rem}
+.chip{display:inline-block;padding:.1rem .38rem;border-radius:3px;font-size:.62rem;
+  font-weight:600;white-space:nowrap;font-family:'Courier New',monospace}
+.chip-new{background:var(--ac-l);color:var(--ac-d)}
+.chip-skip{background:var(--srf2);color:var(--tx3);text-decoration:line-through}
+.chip-lv{background:rgba(124,58,237,.1);color:#7c3aed}
+
+/* Dept badge */
+.dept-badge{display:inline-block;padding:.1rem .45rem;border-radius:2rem;font-size:.63rem;
+  font-weight:700;background:var(--ac-l);color:var(--ac-d)}
+.dept-badge.rd{background:rgba(234,88,12,.1);color:#c2410c}
+
+/* Progress */
+#prog-wrap{background:var(--srf);border:1px solid var(--bd);border-radius:var(--r);
+  padding:1.4rem 1.6rem;box-shadow:var(--sh)}
+.prog-bar-bg{background:var(--bd);border-radius:2rem;height:8px;overflow:hidden;margin:.6rem 0}
+.prog-bar{background:linear-gradient(90deg,var(--ac),var(--ac-t));height:100%;
+  border-radius:2rem;transition:width .3s ease;width:0}
+.prog-txt{font-size:.78rem;color:var(--tx2);text-align:center}
+
+/* Warning banner */
+.warn-banner{display:flex;align-items:flex-start;gap:.6rem;padding:1rem 1.3rem;
+  background:var(--warn-l);border:1px solid rgba(202,138,4,.3);border-radius:var(--r);
+  color:var(--warn);font-size:.82rem;font-weight:500;line-height:1.5}
+.warn-banner i{font-size:1rem;margin-top:.1rem;flex-shrink:0}
+
+/* Toast */
+#tw{position:fixed;bottom:1.2rem;right:1.2rem;z-index:500;
+  display:flex;flex-direction:column;gap:.3rem;pointer-events:none}
+.toast{padding:.5rem .85rem;border-radius:var(--r-s);font-size:.76rem;font-weight:500;
+  box-shadow:var(--sh-m);display:flex;align-items:center;gap:.4rem;animation:tin .2s;pointer-events:all}
+.t-ok{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.t-er{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.t-in{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+@keyframes tin{from{transform:translateX(100%);opacity:0}to{transform:none;opacity:1}}
+
+@media(max-width:768px){
+  .kpi-row{grid-template-columns:1fr 1fr}
+  #app{padding:1rem}
+}
+</style>
+</head>
+<body>
+<div id="init"><div class="spin"></div><p>分析出勤資料中，請稍候…</p></div>
+<div id="tw"></div>
+
+<div id="app" class="hid">
+
+  <!-- Header -->
+  <div class="topbar">
+    <div class="tb-ic"><i class="fa fa-calendar-plus"></i></div>
+    <div>
+      <div class="tb-title">補建出勤記錄</div>
+      <div class="tb-sub">2026/03/02（一）～ 2026/03/27（五）｜依各部門排班自動填補缺漏</div>
+    </div>
+    <div class="sp"></div>
+    <a class="btn btn-gh btn-sm" href="attendance_mgmt.html"><i class="fa fa-arrow-left"></i> 考勤管理</a>
+    <a class="btn btn-gh btn-sm" href="payroll_summary.html"><i class="fa fa-file-invoice-dollar"></i> 薪資彙總</a>
+  </div>
+
+  <!-- Warning -->
+  <div class="warn-banner">
+    <i class="fa fa-triangle-exclamation"></i>
+    <div>
+      <strong>執行前請確認：</strong>本工具將依部門排班（研發部週一～四 09:00–19:30；其他部門週一～五 09:00–17:30）補建缺漏記錄。
+      <strong>已有打卡記錄</strong>的日期不會重複建立；<strong>已核准請假</strong>的日期亦會自動跳過。
+      執行後如需修正，請至「主管調整」頁面手動修改。
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="kpi-row" id="kpi-row">
+    <div class="kpi ac"><div class="kpi-lbl">應補建筆數</div><div class="kpi-v" id="k-new">…</div><div class="kpi-d">符合條件，將新增</div></div>
+    <div class="kpi gr"><div class="kpi-lbl">已有記錄</div><div class="kpi-v" id="k-exist">…</div><div class="kpi-d">跳過，不重複建立</div></div>
+    <div class="kpi wn"><div class="kpi-lbl">請假跳過</div><div class="kpi-v" id="k-leave">…</div><div class="kpi-d">已核准假期，不補建</div></div>
+    <div class="kpi ok"><div class="kpi-lbl">員工人數</div><div class="kpi-v" id="k-emp">…</div><div class="kpi-d">有排班的在職員工</div></div>
+  </div>
+
+  <!-- Preview table -->
+  <div class="tcard">
+    <div class="tcard-hd">
+      <i class="fa fa-list-check" style="color:var(--ac)"></i>
+      <span class="tcard-t">補建預覽（依員工）</span>
+      <span class="sp"></span>
+      <span style="font-size:.72rem;color:var(--tx3)">
+        <span class="chip chip-new">■</span> 補建
+        &nbsp;<span class="chip chip-lv">■</span> 請假
+        &nbsp;<span class="chip chip-skip">■</span> 已有
+      </span>
+    </div>
+    <div class="twrap">
+      <table class="mt">
+        <thead><tr>
+          <th>員工</th>
+          <th>部門</th>
+          <th class="num">應出勤天</th>
+          <th class="num" style="color:var(--ac)">補建天數</th>
+          <th class="num" style="color:var(--warn)">請假天</th>
+          <th class="num">已有記錄</th>
+          <th>日期一覽</th>
+        </tr></thead>
+        <tbody id="preview-body">
+          <tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--tx3)">
+            <div class="spin" style="margin:0 auto .5rem"></div>分析中…
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Execute -->
+  <div style="display:flex;align-items:center;justify-content:center;gap:1rem" id="exec-row">
+    <button class="btn btn-pr btn-lg" id="exec-btn" onclick="execute()" disabled>
+      <i class="fa fa-play"></i> 執行補建
+    </button>
+    <span style="font-size:.78rem;color:var(--tx3)" id="exec-hint">分析完成後可執行</span>
+  </div>
+
+  <!-- Progress -->
+  <div id="prog-wrap" class="hid">
+    <div style="font-size:.85rem;font-weight:700;color:var(--tx);margin-bottom:.3rem" id="prog-label">建立中…</div>
+    <div class="prog-bar-bg"><div class="prog-bar" id="prog-bar"></div></div>
+    <div class="prog-txt" id="prog-txt">0 / 0</div>
+  </div>
+
+  <!-- Done links -->
+  <div id="done-links" class="hid" style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+    <a class="btn btn-gh" href="attendance_mgmt.html#w"><i class="fa fa-table-columns"></i> 週報表（需往前翻至三月）</a>
+    <a class="btn btn-gh" href="attendance_mgmt.html#r"><i class="fa fa-list"></i> 出勤記錄</a>
+    <a class="btn btn-gh" href="attendance_mgmt.html#m"><i class="fa fa-calendar-pen"></i> 主管調整</a>
+  </div>
+
+</div>
+
+<script>
+/* ===== CONFIG ===== */
+const FROM  = '2026-03-02';
+const TO    = '2026-03-27';
+
+// UTC check-in / check-out (Taiwan UTC+8: 09:00→01:00, 17:30→09:30, 19:30→11:30)
+const DEPT_SCHED = {
+  '\u7814\u767c\u90e8': { workDays: new Set([1,2,3,4]), ci: '01:00:00', co: '11:30:00', label: '週一～四 09:00–19:30' }
+};
+const DEF_SCHED = { workDays: new Set([1,2,3,4,5]), ci: '01:00:00', co: '09:30:00', label: '週一～五 09:00–17:30' };
+function getSched(dept) { return DEPT_SCHED[dept] || DEF_SCHED; }
+
+// ROC 115年國定假日（三月無假日，仍保留完整清單以便通用）
+const HOLIDAYS = new Set([
+  '2026-01-01','2026-02-16','2026-02-17','2026-02-18','2026-02-19','2026-02-20',
+  '2026-02-27','2026-02-28','2026-04-03','2026-04-04','2026-05-01',
+  '2026-06-19','2026-09-23','2026-10-09','2026-10-10'
+]);
+
+/* ===== RPC ===== */
+async function rpc(route, params) {
+  const r = await fetch(route, {
+    method: 'POST', credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', method: 'call', id: Date.now(), params: params || {} })
+  });
+  const j = await r.json();
+  if (j.error) throw j.error;
+  return j.result;
+}
+async function orm(m, fn, a, k) {
+  return rpc('/web/dataset/call_kw', { model: m, method: fn, args: a || [], kwargs: k || {} });
+}
+
+/* ===== DATE UTILS ===== */
+// Enumerate dates from/to inclusive using local date arithmetic (avoids UTC shift)
+function allDates(from, to) {
+  const dates = [];
+  let [y, m, d] = from.split('-').map(Number);
+  while (true) {
+    const key = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    dates.push(key);
+    if (key === to) break;
+    const dt = new Date(y, m - 1, d);
+    dt.setDate(dt.getDate() + 1);
+    y = dt.getFullYear(); m = dt.getMonth() + 1; d = dt.getDate();
+  }
+  return dates;
+}
+
+// Get day-of-week without timezone offset
+function localDow(dateKey) {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  return new Date(y, m - 1, d).getDay();
+}
+
+/* ===== PLAN ===== */
+let PLAN_ROWS = []; // { emp, deptName, sched, days: [{date, status:'new'|'exist'|'leave'}] }
+let TO_CREATE = []; // flat list of {employee_id, check_in, check_out}
+
+async function buildPlan() {
+  const dates = allDates(FROM, TO);
+
+  // 1. Employees
+  const emps = await orm('hr.employee', 'search_read',
+    [[['active','=',true]]],
+    { fields: ['name', 'department_id'], limit: 500 }
+  );
+
+  // 2. Existing attendance in range
+  const atts = await orm('hr.attendance', 'search_read',
+    [[['check_in','>=',FROM+' 00:00:00'],['check_in','<=',TO+' 23:59:59']]],
+    { fields: ['employee_id','check_in'], limit: 10000 }
+  );
+  const existing = new Set();
+  for (const a of atts) {
+    if (typeof a.check_in === 'string')
+      existing.add(a.employee_id[0] + '|' + a.check_in.slice(0, 10));
+  }
+
+  // 3. Approved leaves overlapping range
+  let leaves = [];
+  try {
+    leaves = await orm('hr.leave', 'search_read',
+      [[['state','=','validate'],['date_from','<=',TO+' 23:59:59'],['date_to','>=',FROM+' 00:00:00']]],
+      { fields: ['employee_id','date_from','date_to'], limit: 500 }
+    );
+  } catch(e) { console.warn('Cannot load leaves', e); }
+
+  const onLeave = new Set();
+  for (const lv of leaves) {
+    const eid = lv.employee_id[0];
+    // Normalize: compare date portion only (accept minor UTC offset for daily leaves)
+    const lvFrom = typeof lv.date_from === 'string' ? lv.date_from.slice(0,10) : '';
+    const lvTo   = typeof lv.date_to   === 'string' ? lv.date_to.slice(0,10)   : '';
+    for (const d of dates) {
+      if (d >= lvFrom && d <= lvTo) onLeave.add(eid + '|' + d);
+    }
+  }
+
+  // 4. Build plan per employee
+  PLAN_ROWS = [];
+  TO_CREATE = [];
+  let totalExist = 0, totalLeave = 0;
+  const empSet = new Set();
+
+  for (const emp of emps) {
+    if (!emp.department_id) continue;
+    const deptName = emp.department_id[1];
+    const sched = getSched(deptName);
+
+    // Collect only scheduled workdays
+    const days = [];
+    for (const date of dates) {
+      const dow = localDow(date);
+      if (!sched.workDays.has(dow)) continue;
+      if (HOLIDAYS.has(date)) continue;
+
+      const key = emp.id + '|' + date;
+      if (existing.has(key)) {
+        days.push({ date, status: 'exist' });
+        totalExist++;
+      } else if (onLeave.has(key)) {
+        days.push({ date, status: 'leave' });
+        totalLeave++;
+      } else {
+        days.push({ date, status: 'new' });
+        TO_CREATE.push({
+          employee_id: emp.id,
+          empName: emp.name,
+          check_in:  date + ' ' + sched.ci,
+          check_out: date + ' ' + sched.co
+        });
+      }
+    }
+
+    if (days.length > 0) {
+      empSet.add(emp.id);
+      PLAN_ROWS.push({ emp, deptName, sched, days });
+    }
+  }
+
+  return { total: TO_CREATE.length, skippedExist: totalExist, skippedLeave: totalLeave, empCount: empSet.size };
+}
+
+/* ===== RENDER PREVIEW ===== */
+function renderPreview() {
+  // Sort by dept then name
+  const rows = [...PLAN_ROWS].sort((a,b) => {
+    const dc = a.deptName.localeCompare(b.deptName, 'zh-TW');
+    return dc !== 0 ? dc : a.emp.name.localeCompare(b.emp.name, 'zh-TW');
+  });
+
+  const isRD = dept => dept === '\u7814\u767c\u90e8';
+
+  let html = '';
+  for (const row of rows) {
+    const newDays  = row.days.filter(d => d.status === 'new');
+    const leaveDays = row.days.filter(d => d.status === 'leave');
+    const existDays = row.days.filter(d => d.status === 'exist');
+    const total = row.days.length;
+
+    const chips = row.days.map(d => {
+      const cls = d.status === 'new' ? 'chip-new' : d.status === 'leave' ? 'chip-lv' : 'chip-skip';
+      // Show MM/DD
+      const md = d.date.slice(5).replace('-','/');
+      return `<span class="chip ${cls}">${md}</span>`;
+    }).join('');
+
+    html += `<tr>
+      <td style="font-weight:600;white-space:nowrap">${esc(row.emp.name)}</td>
+      <td><span class="dept-badge${isRD(row.deptName)?' rd':''}">${esc(row.deptName)}</span>
+          <div style="font-size:.6rem;color:var(--tx3);margin-top:.15rem">${esc(row.sched.label)}</div></td>
+      <td class="num">${total}</td>
+      <td class="num" style="color:var(--ac);font-weight:700">${newDays.length}</td>
+      <td class="num" style="color:#7c3aed">${leaveDays.length || '—'}</td>
+      <td class="num" style="color:var(--tx3)">${existDays.length || '—'}</td>
+      <td><div class="date-chips">${chips}</div></td>
+    </tr>`;
+  }
+
+  document.getElementById('preview-body').innerHTML = html || '<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--tx3)">無資料</td></tr>';
+}
+
+/* ===== EXECUTE ===== */
+async function execute() {
+  // 執行前重新分析一次，過濾掉已被其他操作建立的記錄
+  const btn = document.getElementById('exec-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> 確認中…';
+  try {
+    const stats = await buildPlan();
+    document.getElementById('k-new').textContent   = stats.total;
+    document.getElementById('k-exist').textContent = stats.skippedExist;
+    document.getElementById('k-leave').textContent = stats.skippedLeave;
+    renderPreview();
+    if (TO_CREATE.length === 0) {
+      toast('所有出勤記錄均已存在，無需補建', 'in');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa fa-play"></i> 執行補建';
+      document.getElementById('done-links').classList.remove('hid');
+      return;
+    }
+  } catch(e) {
+    toast('確認失敗：' + (e.message || String(e)), 'er');
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa fa-play"></i> 執行補建';
+    return;
+  }
+
+  btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> 建立中…';
+  document.getElementById('exec-hint').textContent = '';
+  document.getElementById('prog-wrap').classList.remove('hid');
+
+  const total = TO_CREATE.length;
+  let done = 0;
+  const failures = [];
+
+  updateProgress(0, total);
+
+  // 逐筆建立（相容所有 Odoo 版本）
+  for (let i = 0; i < TO_CREATE.length; i++) {
+    const rec = TO_CREATE[i];
+    try {
+      await orm('hr.attendance', 'create', [{
+        employee_id: rec.employee_id,
+        check_in:  rec.check_in,
+        check_out: rec.check_out
+      }], {});
+      done++;
+    } catch(e) {
+      console.error('create failed', rec, e);
+      failures.push({ rec, err: e.message || JSON.stringify(e) });
+    }
+    // 每 10 筆更新一次進度，避免 DOM 操作過頻
+    if (i % 10 === 0 || i === TO_CREATE.length - 1) updateProgress(done, total);
+  }
+
+  document.getElementById('prog-label').textContent =
+    failures.length === 0 ? '✓ 全部完成' : '部分完成（' + done + '/' + total + '）';
+
+  if (failures.length === 0) {
+    toast('完成！共補建 ' + done + ' 筆出勤記錄', 'ok');
+    btn.innerHTML = '<i class="fa fa-check"></i> 已完成';
+    btn.style.background = 'var(--ok)';
+    // 顯示快捷連結
+    document.getElementById('done-links').classList.remove('hid');
+  } else {
+    const errSample = failures.slice(0,3).map(f => esc(f.rec.empName) + '：' + esc(f.err)).join('<br>');
+    document.getElementById('prog-txt').innerHTML += '<br><span style="color:var(--err);font-size:.72rem">失敗 ' + failures.length + ' 筆：<br>' + errSample + (failures.length > 3 ? '<br>…' : '') + '</span>';
+    toast('完成 ' + done + ' 筆，失敗 ' + failures.length + ' 筆', 'er');
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa fa-play"></i> 重試';
+  }
+}
+
+function updateProgress(done, total) {
+  const pct = total > 0 ? Math.round(done / total * 100) : 0;
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-txt').textContent = done + ' / ' + total + ' 筆（' + pct + '%）';
+}
+
+/* ===== INIT ===== */
+async function init() {
+  try {
+    const sess = await rpc('/web/session/get_session_info');
+    if (!sess || !sess.uid) {
+      window.location.href = '/web/login?redirect=' + encodeURIComponent(location.pathname);
+      return;
+    }
+
+    const { total, skippedExist, skippedLeave, empCount } = await buildPlan();
+
+    document.getElementById('k-new').textContent   = total;
+    document.getElementById('k-exist').textContent = skippedExist;
+    document.getElementById('k-leave').textContent = skippedLeave;
+    document.getElementById('k-emp').textContent   = empCount;
+
+    renderPreview();
+
+    const btn = document.getElementById('exec-btn');
+    if (total > 0) {
+      btn.disabled = false;
+      document.getElementById('exec-hint').textContent =
+        '將為 ' + empCount + ' 位員工補建 ' + total + ' 筆打卡記錄';
+    } else {
+      btn.disabled = true;
+      document.getElementById('exec-hint').textContent = '所有出勤記錄均已存在，無需補建';
+    }
+
+  } catch(e) {
+    console.error('Init error', e);
+    toast('載入失敗：' + (e.message || JSON.stringify(e)), 'er');
+    document.getElementById('preview-body').innerHTML =
+      '<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--err)">' +
+      '<i class="fa fa-exclamation-triangle"></i> ' + esc(e.message || String(e)) + '</td></tr>';
+  } finally {
+    document.getElementById('init').classList.add('hid');
+    document.getElementById('app').classList.remove('hid');
+  }
+}
+
+/* ===== UTILS ===== */
+function esc(s) {
+  if (!s) return '';
+  const d = document.createElement('div');
+  d.textContent = String(s);
+  return d.innerHTML;
+}
+
+function toast(msg, type) {
+  type = type || 'in';
+  const cls = { ok:'t-ok', er:'t-er', in:'t-in' }[type] || 't-in';
+  const icon = { ok:'fa-check-circle', er:'fa-exclamation-circle', in:'fa-info-circle' }[type] || 'fa-info-circle';
+  const el = document.createElement('div');
+  el.className = 'toast ' + cls;
+  el.innerHTML = '<i class="fa ' + icon + '"></i> ' + esc(msg);
+  document.getElementById('tw').appendChild(el);
+  setTimeout(() => el.remove(), 5000);
+}
+
+init();
+</script>
+</body>
+</html>

@@ -530,6 +530,20 @@ class HrAttendance(models.Model):
             'url': self.env.company.attendance_kiosk_url + '?from_trial_mode=True'
         }
 
+    def action_open_attendance_mgmt(self):
+        return {
+            'type': 'ir.actions.act_url',
+            'url': '/hr_attendance/static/attendance_mgmt.html',
+            'target': 'new',
+        }
+
+    def action_open_payroll_summary(self):
+        return {
+            'type': 'ir.actions.act_url',
+            'url': '/hr_attendance/static/payroll_summary.html',
+            'target': 'new',
+        }
+
     def _read_group_employee_id(self, resources, domain):
         user_domain = Domain(self.env.context.get('user_domain') or Domain.TRUE)
         employee_domain = Domain('company_id', 'in', self.env.context.get('allowed_company_ids', []))

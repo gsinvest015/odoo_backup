@@ -16,6 +16,8 @@
                 <header>
                     <button class="btn-secondary" string="Approve Extra Hours" name="action_approve_overtime" type="object"/>
                     <button class="btn-secondary" string="Refuse Extra Hours" name="action_refuse_overtime" type="object"/>
+                    <button class="btn-primary" string="考勤管理" name="action_open_attendance_mgmt" type="object" display="always" groups="hr_attendance.group_hr_attendance_officer"/>
+                    <button class="btn-primary" string="薪資彙總" name="action_open_payroll_summary" type="object" display="always" groups="hr_attendance.group_hr_attendance_officer"/>
                 </header>
                 <field name="employee_id" widget="many2one_avatar_employee"/>
                 <field name="check_in"/>
@@ -466,27 +468,27 @@
     <record id="hr_attendance_mgmt_url_action" model="ir.actions.act_url">
         <field name="name">考勤管理</field>
         <field name="url">/hr_attendance/static/attendance_mgmt.html</field>
-        <field name="target">self</field>
+        <field name="target">new</field>
     </record>
 
     <record id="hr_payroll_summary_url_action" model="ir.actions.act_url">
         <field name="name">薪資彙總</field>
         <field name="url">/hr_attendance/static/payroll_summary.html</field>
-        <field name="target">self</field>
+        <field name="target">new</field>
     </record>
 
     <!-- Menus -->
 
-    <menuitem id="menu_hr_attendance_root" name="Attendances" sequence="205" web_icon="hr_attendance,static/description/icon.png"/>
+    <menuitem id="menu_hr_attendance_root" name="Attendances" sequence="205" groups="hr_attendance.group_hr_attendance_officer" web_icon="hr_attendance,static/description/icon.png"/>
 
-    <menuitem id="menu_action_open_form" name="Kiosk Mode" action="open_kiosk_url" parent="menu_hr_attendance_root" sequence="10"/>
+    <menuitem id="menu_action_open_form" name="Kiosk Mode" action="open_kiosk_url" parent="menu_hr_attendance_root" sequence="10" groups="hr_attendance.group_hr_attendance_user"/>
 
     <menuitem
         id="menu_hr_attendance_reporting"
         name="Reporting"
         parent="menu_hr_attendance_root"
         sequence="15"
-        />
+        groups="hr_attendance.group_hr_attendance_officer"/>
 
     <menuitem
         id="menu_hr_attendance_attendance_reporting"
@@ -495,17 +497,14 @@
         parent="menu_hr_attendance_reporting"
         sequence="10"/>
 
-    <menuitem id="menu_hr_attendance_overview" name="Overview" parent="menu_hr_attendance_root" sequence="5"/>
+    <menuitem id="menu_hr_attendance_overview" name="Overview" parent="menu_hr_attendance_root" sequence="5" groups="hr_attendance.group_hr_attendance_officer"/>
 
-    <menuitem id="menu_hr_attendance_view_dashboard" name="Dashboard" action="hr_attendance_mgmt_url_action" parent="menu_hr_attendance_overview" sequence="1"/>
+    <menuitem id="menu_hr_attendance_view_dashboard" name="Dashboard" action="hr_attendance_action" parent="menu_hr_attendance_overview" sequence="1"/>
 
-    <menuitem id="menu_hr_attendance_employee" name="Employees" parent="menu_hr_attendance_overview" action="hr.open_view_employee_list_my" sequence="2"/>
+    <menuitem id="menu_hr_attendance_employee" name="Employees" parent="menu_hr_attendance_overview" action="hr.open_view_employee_list_my" groups="hr_attendance.group_hr_attendance_officer" sequence="2"/>
 
-    <menuitem id="menu_hr_attendance_view_attendances_management" name="考勤管理" parent="menu_hr_attendance_root" sequence="6" action="hr_attendance_mgmt_url_action"/>
 
-    <menuitem id="menu_hr_payroll_summary" name="薪資彙總" parent="menu_hr_attendance_root" sequence="7" action="hr_payroll_summary_url_action"/>
-
-    <menuitem id="menu_hr_attendance_configuration" name="Configuration" parent="menu_hr_attendance_root" sequence="99"/>
+    <menuitem id="menu_hr_attendance_configuration" name="Configuration" parent="menu_hr_attendance_root" sequence="99" groups="hr_attendance.group_hr_attendance_manager"/>
 
     <menuitem id="menu_hr_attendance_onboarding" name="Onboarding" action="action_try_kiosk" parent="menu_hr_attendance_configuration" sequence="100" groups="hr.group_hr_user"/>
 
